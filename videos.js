@@ -65,7 +65,9 @@ const V={
  emb5:v('Del cigoto al bebé (Ep. 5): la segunda semana','DgX-qaxs7US'),
  emb6:v('Del cigoto al bebé (Ep. 6): la gastrulación','DgajrnjvSDl'),
  emb7:v('Del cigoto al bebé (Ep. 7): la neurulación','DgdJktlt7Mw'),
- emb10:v('Del cigoto al bebé (Ep. 10): la organogénesis','Dgk9VIYxWzL')
+ emb10:v('Del cigoto al bebé (Ep. 10): la organogénesis','Dgk9VIYxWzL'),
+ rcp:v('RCP y desfibrilación: qué hace cada una','DhGrptINmI-'),
+ bypass:v('Bypass gástrico en Y de Roux explicado','DhHb91Thwmp')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -73,7 +75,7 @@ window.GXV={
  'enzimas':[V.metab1],
  'pancreas-endocrino':[V.insulina,V.pancreas,V.metab5],
  'antidiabeticos':[V.insulina],
- 'diabetes-mellitus':[V.metab8,V.insulina],
+ 'diabetes-mellitus':[V.metab8,V.insulina,V.bypass],
  'funcion-hepatica':[V.metab5,V.metab7,V.metab6],
  'homeostasis':[V.metab2],
  'bomba-sodio-potasio':[V.bomba,V.bomba0],
@@ -105,8 +107,9 @@ window.GXV={
  'vih':[V.vih],
  'farmacocinetica':[V.vias],
  'farmacos-autonomicos':[V.adrenalina],
- 'choque':[V.adrenalina],
+ 'choque':[V.adrenalina,V.rcp],
  'ciclo-cardiaco':[V.corazon],
+ 'conduccion-ecg':[V.rcp],
  'aines':[V.paracetamol],
  'tejido-oseo':[V.hueso],
  'arterias-coronarias':[V.cateter],
@@ -114,7 +117,22 @@ window.GXV={
  'fecundacion':[V.emb1],
  'primeras-semanas':[V.emb2,V.emb3,V.emb4,V.emb5,V.emb6],
  'desarrollo-sistema-nervioso':[V.emb7,V.emb10],
- 'desarrollo-corazon':[V.corazonEmb]
+ 'desarrollo-corazon':[V.corazonEmb],
+ 'gametogenesis-meiosis':[V.mitosis,V.emb1],
+ 'gastrulacion':[V.emb6],
+ 'circulacion-fetal':[V.corazonEmb],
+ 'desarrollo-digestivo':[V.emb10],
+ 'metabolismo-glucogeno':[V.metab5,V.insulina],
+ 'beta-oxidacion':[V.metab6],
+ 'vitaminas-hidrosolubles':[V.vitB],
+ 'histologia-respiratoria':[V.defensas1],
+ 'organos-linfoides':[V.inmune],
+ 'histologia-endocrina':[V.tiroides,V.pancreas],
+ 'histologia-tubo-digestivo':[V.bypass],
+ 'nervio-facial':[V.parpado,V.caraMus],
+ 'sinapsis':[V.impulsos],
+ 'trombosis-venosa-profunda':[V.venas],
+ 'vacunas':[V.covid3]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -122,6 +140,16 @@ window.GXV_PROX={
  'termorregulacion-fiebre':'22 de diciembre',
  'linfocitos-t':'23 de diciembre',
  'hemostasia':'23 de diciembre',
- 'boca-esofago':'25 de diciembre'
+ 'boca-esofago':'25 de diciembre',
+ 'potencial-de-accion':'22 de diciembre',
+ 'sinapsis':'22 de diciembre',
+ 'inmunidad-innata':'22 de diciembre',
+ 'trombosis-venosa-profunda':'23 de diciembre',
+ 'organos-linfoides':'23 de diciembre',
+ 'funcion-hepatica':'24 de diciembre',
+ 'metabolismo-bilirrubina':'24 de diciembre',
+ 'anticuerpos-memoria':'24 de diciembre',
+ 'metabolismo-glucogeno':'25 de diciembre',
+ 'pancreas-endocrino':'25 de diciembre'
 };
 })();
