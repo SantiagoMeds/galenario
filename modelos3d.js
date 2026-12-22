@@ -31,7 +31,7 @@ function init(){if(gl)return true;gl=cv.getContext('webgl',{antialias:true,alpha
  P=prog(FS);PK=prog(FP);gl.enableVertexAttribArray(0);gl.enableVertexAttribArray(1);gl.enableVertexAttribArray(2);return true}
 cv.addEventListener('webglcontextlost',e=>{e.preventDefault();gl=null;cur=null});cv.addEventListener('webglcontextrestored',()=>{if(shown())open(want())});
 /* Mallas */
-const js={},packs={};function script(k){return js[k]||(js[k]=new Promise((ok,no)=>{if(window.M3&&M3[k]||packs[k])return ok();const s=document.createElement('script');s.src='m3d/'+k+'.js?v=2';s.onload=()=>{packs[k]=1;ok()};s.onerror=()=>{delete js[k];no(Error(k))};document.head.appendChild(s)}))}
+const js={},packs={};function script(k){return js[k]||(js[k]=new Promise((ok,no)=>{if(window.M3&&M3[k]||packs[k])return ok();const s=document.createElement('script');s.src='m3d/'+k+'.js?v=3';s.onload=()=>{packs[k]=1;ok()};s.onerror=()=>{delete js[k];no(Error(k))};document.head.appendChild(s)}))}
 function decode(k){const o=M3[k];if(o.V)return o;const s=atob(o.b),u8=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u8[i]=s.charCodeAt(i);const u=new Uint16Array(u8.buffer),V=new Float32Array(o.n*3);for(let i=0;i<o.n*3;i++)V[i]=o.lo[i%3]+u[i]/65535*(o.hi[i%3]-o.lo[i%3]);o.V=V;o.F=u.slice(o.n*3);o.b=null;return o}
 const MIR=(V,F)=>{const n=V.length/3,W=new Float32Array(V.length*2),G=new Uint16Array(F.length*2);W.set(V);G.set(F);for(let i=0;i<V.length;i+=3){W[V.length+i]=-V[i];W[V.length+i+1]=V[i+1];W[V.length+i+2]=V[i+2]}for(let i=0;i<F.length;i+=3){G[F.length+i]=F[i]+n;G[F.length+i+1]=F[i+2]+n;G[F.length+i+2]=F[i+1]+n}return[W,G]};
 /* Datos para el sombreado: huecos y surcos (más oscuros), dirección de las fibras y partes tendinosas (donde el músculo se adelgaza) */
