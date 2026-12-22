@@ -140,6 +140,35 @@ function videos(T){
   const topicOf=u=>Object.keys(window.GXV||{}).find(k=>byId[k]&&(window.GXV[k]||[]).some(v=>v.u===u));
   ig.insertAdjacentHTML('afterend',`<h3 id="igvids" style="margin-top:26px">Nuestros videos más vistos</h3><p style="color:var(--mut);margin:4px 0 0">Los favoritos de la comunidad. Míralos aquí mismo y abre el tema en Galenario para estudiarlo a fondo.</p><div class="igvids">${L.map(v=>{const k=topicOf(v.u);return `<div>${frame(v.u,v.t)}<p><b>${esc(v.t)}</b>${k?` <a href="#${k}">Leer el tema en Galenario →</a>`:''}</p></div>`}).join('')}</div>`);
  }
+ try{novedades(T,byId)}catch(e){console.error(e)}
+}
+
+/* Pestaña Instagram: nuevos videos, próximos videos y nuevos temas (datos en videos.js). */
+function novedades(T,byId){
+ const ig=document.querySelector('#instagram .keynote');if(!ig||document.getElementById('ignov'))return;
+ const G=window.GX||{},V=window.GXV||{},TZ='America/Mexico_City';
+ const AB='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_';
+ /* El código de un reel lleva dentro su fecha de publicación. */
+ const when=u=>{const m=/\/(?:reel|p)\/([A-Za-z0-9_-]+)/.exec(u||'');if(!m)return 0;let n=0;for(const c of m[1].slice(0,11))n=n*64+AB.indexOf(c);return Math.floor(n/8388608)+1314220021721};
+ const key=d=>new Intl.DateTimeFormat('en-CA',{timeZone:TZ,year:'numeric',month:'2-digit',day:'2-digit'}).format(d);
+ const now=Date.now(),hoy=key(now),man=key(now+864e5);
+ const day=d=>{const k=key(d),f=new Intl.DateTimeFormat('es-MX',{timeZone:TZ,weekday:'long',day:'numeric',month:'long'}).format(d);return k===hoy?'Hoy, '+f:k===man?'Mañana, '+f:f[0].toUpperCase()+f.slice(1)};
+ const short=d=>new Intl.DateTimeFormat('es-MX',{timeZone:TZ,day:'numeric',month:'long'}).format(d);
+ const hour=d=>new Intl.DateTimeFormat('en-US',{timeZone:TZ,hour:'numeric',minute:'2-digit'}).format(d);
+ const seen={};Object.keys(V).forEach(k=>(V[k]||[]).forEach(v=>{if(!seen[v.u])seen[v.u]={v,k:byId[k]?k:'',d:when(v.u)}}));
+ const N=Object.values(seen).sort((a,b)=>b.d-a.d).slice(0,9);
+ const F=(window.GXV_FUT||[]).map(x=>({d:Date.parse(x[0]+':00-06:00'),t:x[1],k:byId[x[2]]?x[2]:''})).filter(x=>x.d>now).sort((a,b)=>a.d-b.d);
+ const days=[];F.forEach(x=>{const k=key(x.d);let g=days.find(y=>y.k===k);if(!g){if(days.length>=3)return;days.push(g={k,d:x.d,L:[]})}g.L.push(x)});
+ const NT=T.slice(-32).reverse();
+ const go=k=>k?` <a href="#${k}">Leer el tema en Galenario →</a>`:'';
+ const card=t=>`<a class="ntema" href="#${t.id}" style="--gc:${(G.COL||{})[mat(t)]||'#0b3f73'}"><small>${esc((G.LAB||{})[mat(t)]||'')}</small><b>${esc(t.t)}</b></a>`;
+ const secs=[];
+ if(N.length)secs.push(['ignuevos','🆕 Nuevos videos',`<p class="igsub">Lo último que salió en @SantiagoMed__.</p><div class="igvids">${N.slice(0,3).map(x=>`<div>${frame(x.v.u,x.v.t)}<p><b>${esc(x.v.t)}</b><small class="igd">${short(x.d)}</small>${go(x.k)}</p></div>`).join('')}</div>${N.length>3?`<div class="iglist">${N.slice(3).map(x=>`<div><small class="igd">${short(x.d)}</small><b>${esc(x.v.t)}</b><span><a href="${esc(x.v.u)}" target="_blank" rel="noopener">Ver video →</a>${x.k?`<a href="#${x.k}">Leer el tema →</a>`:''}</span></div>`).join('')}</div>`:''}`]);
+ if(days.length)secs.push(['igfuturos','📅 Próximos videos',`<p class="igsub">Lo que viene en los siguientes días. Hora del centro de México; las fechas pueden cambiar.</p><div class="igcal">${days.map(g=>`<div><h4>${day(g.d)}</h4>${g.L.map(x=>`<p><i>${hour(x.d)}</i><span><b>${esc(x.t)}</b>${x.k?`<a href="#${x.k}">Leer el tema →</a>`:''}</span></p>`).join('')}</div>`).join('')}</div>`]);
+ if(NT.length)secs.push(['igtemas','📖 Nuevos temas',`<p class="igsub">Lo más reciente de la biblioteca, con flashcards y quiz.</p><div class="ntemas">${NT.slice(0,12).map(card).join('')}</div>${NT.length>12?`<details class="nmas"><summary>Ver ${NT.length-12} temas nuevos más</summary><div class="ntemas">${NT.slice(12).map(card).join('')}</div></details>`:''}`]);
+ if(!secs.length)return;
+ ig.insertAdjacentHTML('afterend',`<div id="ignov"><div class="igjump">${secs.map(s=>`<button type="button" data-go="${s[0]}">${s[1]}</button>`).join('')}</div>${secs.map(s=>`<section id="${s[0]}" class="igsec"><h3>${s[1]}</h3>${s[2]}</section>`).join('')}</div>`);
+ document.querySelectorAll('#ignov [data-go]').forEach(b=>b.onclick=()=>document.getElementById(b.dataset.go).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'}));
 }
 
 function css(){
@@ -175,6 +204,21 @@ function css(){
 .igf iframe{display:block;width:100%;height:640px;border:0}
 .igvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0 8px}
 .igvids p{margin:8px 0 0;font-size:16px}.igvids p a{font-weight:700;white-space:nowrap}
+.igjump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
+.igjump button{min-height:46px;padding:0 18px;border-radius:99px;border:2px solid #8134af;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}.igjump button:hover{background:#8134af;color:#fff}
+.igsec{margin-top:30px;scroll-margin-top:90px}.igsec h3{margin:0}.igsub{color:var(--mut);margin:4px 0 12px}
+.igd{display:block;color:var(--mut);font-weight:600;font-size:14px}
+.iglist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;margin-top:16px}
+.iglist>div{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line);border-left:5px solid #dd2a7b;border-radius:12px;padding:12px 14px}
+.iglist span{display:flex;flex-wrap:wrap;gap:4px 16px}.iglist a,.igcal a{font-weight:700;font-size:15px}
+.igcal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}
+.igcal>div{background:var(--card);border:1px solid var(--line);border-top:5px solid #8134af;border-radius:14px;padding:16px}
+.igcal h4{margin:0 0 6px;font-size:18px}.igcal p{display:grid;grid-template-columns:78px minmax(0,1fr);gap:10px;margin:0;padding:10px 0;border-top:1px solid var(--line);font-size:16px}
+.igcal i{font-style:normal;font-weight:700;color:var(--mut);white-space:nowrap}.igcal p b,.igcal p a{display:block}
+.ntemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
+.ntema{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}.ntema:hover{border-color:var(--gc)}
+.ntema small{justify-self:start;background:var(--gc);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
+.nmas{margin-top:12px}.nmas summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .preset{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #c0392b;background:transparent;color:light-dark(#c0392b,#ff9a8f);font-weight:700;cursor:pointer}`;
  document.head.appendChild(st);
 }

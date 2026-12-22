@@ -1,11 +1,17 @@
 /* Galenario · videos de @santiagomed__ conectados a los temas.
    GXV: videos por tema (el primero se muestra incrustado).
    GXV_IG: destacados de la pestaña Instagram (los educativos con más likes; sin casos clínicos ni mitos).
-   GXV_PROX: temas con video listo que todavía no se publica. */
+   GXV_PROX: temas con video listo que todavía no se publica.
+   GXV_FUT: calendario de próximos videos [fecha y hora del centro de México, título, id del tema opcional].
+   La pestaña Instagram se arma sola:
+   - "Nuevos videos" = los reels de GXV más recientes (la fecha sale del código del reel): basta con agregarlos a GXV.
+   - "Próximos videos" = lo que falta de GXV_FUT; lo que ya pasó desaparece. Al terminar el calendario, agregar más renglones.
+   - "Nuevos temas" = los últimos temas cargados: los archivos temas*.js más nuevos van justo antes de gx.js en index.html. */
 (function(){
 const R=c=>'https://www.instagram.com/santiagomed__/reel/'+c+'/';
 const v=(t,c)=>({t,u:R(c)});
 const V={
+ potencial:v('Potencial de acción: electricidad en tus neuronas','DhQg9pBtlEV'),
  krebs:v('El ciclo de Krebs explicado','Df07v0JxTYL'),
  vitB:v('Vitaminas del complejo B: para qué sirven','Df_OhVeNFsD'),
  venas:v('Las válvulas de tus venas, en tu propio antebrazo','DfqYuTIB4_T'),
@@ -79,7 +85,7 @@ window.GXV={
  'funcion-hepatica':[V.metab5,V.metab7,V.metab6],
  'homeostasis':[V.metab2],
  'bomba-sodio-potasio':[V.bomba,V.bomba0],
- 'potencial-de-accion':[V.bomba,V.impulsos],
+ 'potencial-de-accion':[V.potencial,V.bomba,V.impulsos],
  'acidos-nucleicos':[V.adnarn,V.genes],
  'replicacion-adn':[V.replic],
  'transcripcion':[V.transc],
@@ -130,12 +136,94 @@ window.GXV={
  'histologia-endocrina':[V.tiroides,V.pancreas],
  'histologia-tubo-digestivo':[V.bypass],
  'nervio-facial':[V.parpado,V.caraMus],
- 'sinapsis':[V.impulsos],
+ 'sinapsis':[V.potencial,V.impulsos],
  'trombosis-venosa-profunda':[V.venas],
  'vacunas':[V.covid3]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
+window.GXV_FUT=[
+ ["2026-12-22T16:00","¿La fiebre es tu enemiga o tu aliada?","termorregulacion-fiebre"],
+ ["2026-12-22T20:30","Defensas vs. virus (Ep. 2): Inmunidad innata","inmunidad-innata"],
+ ["2026-12-23T11:00","Cascada de coagulación explicada fácil","hemostasia"],
+ ["2026-12-23T16:00","¿Por qué da 'mal del puerco' tras comer?"],
+ ["2026-12-23T20:30","Defensas vs. virus (Ep. 3): Linfocitos T","linfocitos-t"],
+ ["2026-12-24T11:00","¿Qué hace realmente tu hígado?","funcion-hepatica"],
+ ["2026-12-24T16:00","¿Comer pavo da sueño por el triptófano?"],
+ ["2026-12-24T20:30","Defensas vs. virus (Ep. 4): Anticuerpos y memoria","anticuerpos-memoria"],
+ ["2026-12-25T11:00","Insulina vs. Glucagón en 60 segundos","pancreas-endocrino"],
+ ["2026-12-25T16:00","¿Por qué se inflama el abdomen tras cenar?"],
+ ["2026-12-25T20:30","Viaje de la comida (Ep. 1): Boca y esófago","boca-esofago"],
+ ["2026-12-26T11:00","Cómo funciona tu estómago sin digerirse solo","barrera-mucosa-gastrica"],
+ ["2026-12-26T16:00","¿Tomar agua fría con grasa 'tapa' venas?"],
+ ["2026-12-26T20:30","Viaje de la comida (Ep. 2): Ácido en el estómago","digestion-gastrica"],
+ ["2026-12-27T11:00","Microbiota intestinal explicada fácil"],
+ ["2026-12-27T16:00","¿Por qué te ruge la panza cuando tienes hambre?"],
+ ["2026-12-27T20:30","Viaje de la comida (Ep. 3): Intestino y absorción"],
+ ["2026-12-28T11:00","Diferencia entre bacteria, virus y hongo"],
+ ["2026-12-28T16:00","¿Por qué los antibióticos no curan la gripa?"],
+ ["2026-12-28T20:30","Viaje de la comida (Ep. 4): Hígado y reserva","funcion-hepatica"],
+ ["2026-12-29T11:00","Cómo filtran la sangre tus riñones (nefrona)","nefrona"],
+ ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?"],
+ ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro"],
+ ["2026-12-30T11:00","¿Qué son los electrolitos realmente?"],
+ ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
+ ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído"],
+ ["2026-12-31T11:00","Deshidratación a nivel celular"],
+ ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
+ ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
+ ["2027-01-01T11:00","Cómo te quita el dolor un analgésico","aines"],
+ ["2027-01-01T16:00","¿Por qué duele la cabeza al desvelarte?"],
+ ["2027-01-01T20:30","Viaje de una pastilla (Ep. 1): De la boca a la sangre","farmacocinetica"],
+ ["2027-01-02T11:00","Ibuprofeno vs. Paracetamol (mecanismo)","aines"],
+ ["2027-01-02T16:00","¿Por qué da 'calambre cerebral' con lo frío?"],
+ ["2027-01-02T20:30","Viaje de una pastilla (Ep. 2): Cómo halla el dolor"],
+ ["2027-01-03T11:00","Qué es la inflamación (y cuándo es buena)","inflamacion-aguda"],
+ ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?"],
+ ["2027-01-03T20:30","Viaje de una pastilla (Ep. 3): Paso por el hígado"],
+ ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)"],
+ ["2027-01-04T16:00","¿Sudar más significa quemar más grasa?"],
+ ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
+ ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?"],
+ ["2027-01-05T16:00","¿Por qué te dan calambres en la pierna?"],
+ ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul"],
+ ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar"],
+ ["2027-01-06T16:00","¿El azúcar vuelve hiperactivos a los niños?"],
+ ["2027-01-06T20:30","Mientras duermes (Ep. 2): Sueño REM vs. profundo"],
+ ["2027-01-07T11:00","Cómo funciona la cafeína (adenosina)"],
+ ["2027-01-07T16:00","¿Por qué el café a veces te da más sueño?"],
+ ["2027-01-07T20:30","Mientras duermes (Ep. 3): Limpieza cerebral nocturna"],
+ ["2027-01-08T11:00","Síntesis de proteínas: del ADN a la proteína","traduccion"],
+ ["2027-01-08T16:00","¿Por qué bostezamos (y se contagia)?"],
+ ["2027-01-08T20:30","Mientras duermes (Ep. 4): Una noche sin dormir"],
+ ["2027-01-09T11:00","Hemoglobina: cómo viaja el oxígeno","hemoglobina"],
+ ["2027-01-09T16:00","¿Por qué te falta el aire al subir escaleras?"],
+ ["2027-01-09T20:30","El corazón por dentro (Ep. 1): 4 cámaras y válvulas","camaras-del-corazon"],
+ ["2027-01-10T11:00","Qué es un electrocardiograma (ondas PQRST)","conduccion-ecg"],
+ ["2027-01-10T16:00","¿Por qué te zumban los oídos de repente?"],
+ ["2027-01-10T20:30","El corazón por dentro (Ep. 2): Marcapasos natural","conduccion-ecg"],
+ ["2027-01-11T11:00","Colesterol bueno (HDL) vs. malo (LDL)","lipoproteinas-colesterol"],
+ ["2027-01-11T16:00","¿Por qué te sangra la nariz y qué NO hacer?"],
+ ["2027-01-11T20:30","El corazón por dentro (Ep. 3): Circulación doble"],
+ ["2027-01-12T11:00","Qué es el sistema linfático","organos-linfoides"],
+ ["2027-01-12T16:00","¿Por qué se inflaman los ganglios del cuello?"],
+ ["2027-01-12T20:30","El corazón por dentro (Ep. 4): Presión arterial"],
+ ["2027-01-13T11:00","Qué es la anemia (más allá del hierro)","anemias"],
+ ["2027-01-13T16:00","¿Por qué tienes siempre manos y pies fríos?"],
+ ["2027-01-13T20:30","El corazón por dentro (Ep. 5): Qué pasa en un infarto","arterias-coronarias"],
+ ["2027-01-14T11:00","El nervio vago: la autopista de tu cuerpo"],
+ ["2027-01-14T16:00","¿Por qué te da piel de gallina?"],
+ ["2027-01-14T20:30","Tu cerebro (Ep. 1): Neuronas y sinapsis","sinapsis"],
+ ["2027-01-15T11:00","Qué es la serotonina (y por qué está en el intestino)"],
+ ["2027-01-15T16:00","¿Por qué sientes 'mariposas' en el estómago?"],
+ ["2027-01-15T20:30","Tu cerebro (Ep. 2): Dopamina y motivación"],
+ ["2027-01-16T11:00","Eje hipotálamo-hipófisis (estrés y cortisol)"],
+ ["2027-01-16T16:00","¿El estrés de verdad te saca canas?"],
+ ["2027-01-16T20:30","Tu cerebro (Ep. 3): Adrenalina vs. cortisol"],
+ ["2027-01-17T11:00","Tipos de sangre (ABO y Rh) explicados a fondo","grupos-sanguineos"],
+ ["2027-01-17T16:00","¿Por qué los mosquitos te pican más a ti?"],
+ ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
+];
 window.GXV_PROX={
  'termorregulacion-fiebre':'22 de diciembre',
  'linfocitos-t':'23 de diciembre',
@@ -143,8 +231,6 @@ window.GXV_PROX={
  'boca-esofago':'25 de diciembre',
  'barrera-mucosa-gastrica':'26 de diciembre',
  'digestion-gastrica':'26 de diciembre',
- 'potencial-de-accion':'22 de diciembre',
- 'sinapsis':'22 de diciembre',
  'inmunidad-innata':'22 de diciembre',
  'trombosis-venosa-profunda':'23 de diciembre',
  'organos-linfoides':'23 de diciembre',
