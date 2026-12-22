@@ -1,0 +1,156 @@
+/* Galenario · extras: portada con temas al azar y glosario por materias. */
+(function(){
+const NS='http://www.w3.org/2000/svg';
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mat=t=>t.m||'fisiologia';
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* Etiqueta corta en máximo 2 renglones de ~16 caracteres. */
+function label(t){
+ let s=t.t.split(':')[0].trim();
+ const w=s.split(/\s+/),L=[''];
+ for(const x of w){const c=L[L.length-1];if(!c)L[L.length-1]=x;else if((c+' '+x).length<=16)L[L.length-1]=c+' '+x;else L.push(x)}
+ if(L.length>2){L.length=2;L[1]=L[1].replace(/\s+(y|e|de|del|la|el|en|con|a)$/i,'')}
+ L[L.length-1]=L[L.length-1].replace(/\s+(y|e|de|del|la|el|en|con|a)$/i,'')||L[L.length-1];
+ return L;
+}
+
+function hero(T,G){
+ const svg=document.querySelector('.art svg');if(!svg||!T.length)return;
+ const cards=[...svg.querySelectorAll('g')].filter(g=>g.querySelectorAll('rect').length===2&&g.querySelector('text'));
+ if(!cards.length)return;
+ /* Temas distintos, de materias distintas cuando se puede. */
+ const pick=[],used=new Set();
+ for(const t of shuf(T)){if(pick.length>=cards.length)break;if(!used.has(mat(t))){pick.push(t);used.add(mat(t))}}
+ for(const t of shuf(T)){if(pick.length>=cards.length)break;if(!pick.includes(t))pick.push(t)}
+ svg.removeAttribute('role');
+ svg.setAttribute('aria-label','Galenario: tarjetas con temas al azar de la biblioteca');
+ cards.forEach((g,i)=>{
+  const t=pick[i];if(!t)return;
+  const [box,band]=g.querySelectorAll('rect'),tx=g.querySelector('text');
+  const y=+box.getAttribute('y'),h=+box.getAttribute('height'),bh=+band.getAttribute('height');
+  const cy=y+bh+(h-bh)/2,L=label(t),x=tx.getAttribute('x');
+  band.setAttribute('fill',(G.COL||{})[mat(t)]||'#14b8a6');
+  tx.textContent='';tx.setAttribute('font-size',L.length>1?'13.5':'15');
+  L.forEach((s,k)=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('x',x);sp.setAttribute('y',L.length>1?(cy-2+k*16).toFixed(1):(cy+5).toFixed(1));sp.textContent=s;tx.appendChild(sp)});
+  const a=document.createElementNS(NS,'a');a.setAttribute('href','#'+t.id);a.setAttribute('class','hcard');
+  const ti=document.createElementNS(NS,'title');ti.textContent=`Abrir: ${t.t} (${(G.LAB||{})[mat(t)]||''})`;a.appendChild(ti);
+  g.parentNode.insertBefore(a,g);a.appendChild(g);
+ });
+ if(!document.querySelector('.arthint')){const p=document.createElement('p');p.className='arthint';p.textContent='Cada vez que entras salen temas distintos de la biblioteca. Toca una tarjeta para abrirlo.';svg.after(p)}
+}
+
+/* Glosario: términos originales + "¿Qué es…?" de las flashcards, con su materia. */
+function glosario(T,G){
+ const gl=document.getElementById('gl');if(!gl||gl.dataset.gx)return;gl.dataset.gx=1;
+ const txt=T.map(t=>({t,n:norm([t.t,t.sum,(t.pts||[]).map(p=>p[0]).join(' ')].join(' '))}));
+ const items=[],seen=new Set();
+ const add=(term,def,t)=>{const k=norm(term).replace(/[^a-z0-9]/g,'');if(!k||seen.has(k))return;seen.add(k);items.push({term,def,t,m:t?mat(t):'general'})};
+ gl.querySelectorAll('div').forEach(d=>{
+  const dt=d.querySelector('dt'),dd=d.querySelector('dd');if(!dt||!dd)return;
+  const n=norm(dt.textContent.replace(/\(.*?\)/g,'').trim());
+  const hit=txt.find(x=>norm(x.t.t).includes(n))||txt.find(x=>x.n.includes(n));
+  add(dt.textContent.trim(),dd.innerHTML,hit&&hit.t);
+ });
+ const re=/^¿\s*qu[ée] (?:es|son) (?:el |la |los |las |un |una )?(.+?)\?$/i;
+ T.forEach(t=>(t.cards||[]).forEach(c=>{const m=re.exec(String(c[0]).trim());if(!m)return;let term=m[1].replace(/[«»"]/g,'').trim();if(term.length>48)return;term=term[0].toUpperCase()+term.slice(1);add(term,esc(c[1]),t)}));
+ items.sort((a,b)=>a.term.localeCompare(b.term,'es'));
+ const mats=(G.MATS||[]).filter(m=>items.some(i=>i.m===m));
+ if(items.some(i=>i.m==='general'))mats.push('general');
+ const lab=m=>m==='general'?'General':(G.LAB||{})[m]||m,col=m=>m==='general'?'#546e7a':(G.COL||{})[m]||'#0b3f73';
+ const bar=document.createElement('div');bar.className='glbar';
+ bar.innerHTML=`<p class="glcount"></p><div class="glchips" role="group" aria-label="Filtrar el glosario por materia"><button type="button" data-m="" aria-pressed="true">Todo <span>${items.length}</span></button>${mats.map(m=>`<button type="button" data-m="${m}" aria-pressed="false" style="--gc:${col(m)}">${lab(m)} <span>${items.filter(i=>i.m===m).length}</span></button>`).join('')}</div><input type="search" class="glq" placeholder="Busca un término…" aria-label="Buscar en el glosario">`;
+ gl.before(bar);
+ let cur='',q='';
+ const draw=()=>{
+  const L=items.filter(i=>(!cur||i.m===cur)&&(!q||norm(i.term+' '+i.def).includes(q)));
+  bar.querySelector('.glcount').textContent=`${L.length} ${L.length===1?'término':'términos'}${cur?' de '+lab(cur):' en todas las materias'}. Crece con cada tanda de temas.`;
+  gl.innerHTML=L.length?L.map(i=>`<div style="--gc:${col(i.m)}"><dt>${esc(i.term)} <small class="gltag">${lab(i.m)}</small></dt><dd>${i.def}${i.t?` <a class="glgo" href="#${i.t.id}">Ver tema →</a>`:''}</dd></div>`).join(''):'<p>No encontré ese término. Prueba con otra palabra.</p>';
+ };
+ bar.addEventListener('click',e=>{const b=e.target.closest('button[data-m]');if(!b)return;cur=b.dataset.m;bar.querySelectorAll('button[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));draw()});
+ bar.querySelector('.glq').addEventListener('input',e=>{q=norm(e.target.value.trim());draw()});
+ draw();
+}
+
+/* ===== Progreso guardado en el navegador (sin cuentas) ===== */
+const KEY='gal-prog';let MEM=null,CAN=true;
+function load(){if(MEM)return MEM;let d=null;try{d=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){CAN=false}
+ d=d||{q:{},fc:{},read:{}};d.q=d.q||{};d.fc=d.fc||{};d.read=d.read||{};
+ try{JSON.parse(localStorage.getItem('gal-seen')||'[]').forEach(id=>{d.read[id]=d.read[id]||1})}catch(e){}
+ return MEM=d}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(MEM))}catch(e){CAN=false}}
+function progreso(T,G){
+ const byId={};T.forEach(t=>byId[t.id]=t);
+ const cur=()=>{const h=decodeURIComponent(location.hash.slice(1));return byId[h]?h:null};
+ /* Tema abierto = leído. */
+ const onRoute=()=>{const id=cur();if(id){const d=load();if(!d.read[id]){d.read[id]=Date.now();save()}setTimeout(()=>bestNote(id),30)}
+  if(location.hash==='#progreso')draw();homeCard()};
+ addEventListener('hashchange',onRoute);
+ /* Quiz: al terminar las 10 se guarda el puntaje. */
+ document.addEventListener('change',e=>{const r=e.target;if(r.type!=='radio'||!r.closest('.qq'))return;
+  setTimeout(()=>{const qz=r.closest('.quiz');if(!qz)return;const all=qz.querySelectorAll('.qq'),dn=qz.querySelectorAll('.qq[data-done]');
+   if(dn.length!==all.length)return;const ok=qz.querySelectorAll('.qq[data-ok="1"]').length,id=(r.name||'').replace(/-q\d+$/,'');if(!byId[id])return;
+   const d=load(),o=d.q[id]||{best:0,n:0};if(!qz.dataset.saved){o.n++;qz.dataset.saved=1}o.last=ok;o.tot=all.length;if(ok>=o.best)o.best=ok;o.at=Date.now();d.q[id]=o;save();bestNote(id,true)},20)});
+ /* Flashcards: cada tarjeta volteada cuenta como repasada. */
+ document.addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;const id=cur();if(!id)return;
+  const i=[...b.parentElement.querySelectorAll('.fc')].indexOf(b);const d=load(),a=d.fc[id]||[];if(i>=0&&!a.includes(i)){a.push(i);d.fc[id]=a;save()}});
+ function bestNote(id,fresh){const qz=document.querySelector('#tema .quiz');if(!qz)return;const o=load().q[id];
+  let p=document.querySelector('#tema .bestnote');if(!p){p=document.createElement('p');p.className='bestnote';qz.before(p)}
+  p.innerHTML=o?`🏆 Tu mejor puntaje en este quiz: <b>${o.best}/${o.tot||10}</b> · intentos: ${o.n}${fresh?' · <b>¡Guardado!</b>':''} · <a href="#progreso">Ver mi progreso →</a>`:'Contesta las 10 preguntas y tu puntaje se guarda en <a href="#progreso">Mi progreso</a>.'}
+ const stats=L=>{const d=load();const done=L.filter(t=>d.q[t.id]),read=L.filter(t=>d.read[t.id]);
+  const pct=done.length?Math.round(done.reduce((s,t)=>s+d.q[t.id].best/(d.q[t.id].tot||10),0)/done.length*100):0;
+  const fc=L.reduce((s,t)=>s+Math.min((d.fc[t.id]||[]).length,(t.cards||[]).length||15),0),fct=L.reduce((s,t)=>s+((t.cards||[]).length||15),0);
+  return {done,read,pct,fc,fct}};
+ function homeCard(){const box=document.getElementById('subjects');if(!box)return;let c=document.getElementById('progcard');
+  if(!c){c=document.createElement('a');c.id='progcard';c.href='#progreso';c.className='progcard';box.after(c)}
+  const s=stats(T);c.innerHTML=`<span>📈 Mi progreso</span><b>${s.read.length} de ${T.length} temas leídos · ${s.done.length} quizzes completados${s.done.length?` · promedio ${s.pct}%`:''}</b><i>Ver detalle →</i>`}
+ function draw(){const el=document.getElementById('prog');if(!el)return;const d=load(),s=stats(T);
+  const mats=(G.MATS||[]).filter(m=>T.some(t=>mat(t)===m));
+  const bar=(v,col)=>`<div class="pbar"><i style="width:${Math.max(0,Math.min(100,v))}%;background:${col}"></i></div>`;
+  const weak=T.filter(t=>d.q[t.id]&&d.q[t.id].best<8).sort((a,b)=>d.q[a.id].best-d.q[b.id].best);
+  el.innerHTML=`${CAN?'':'<p class="keynote">Este navegador no permite guardar datos aquí, así que el progreso se borra al cerrar la página.</p>'}
+  <div class="ptiles"><div><b>${s.read.length}<small>/${T.length}</small></b><span>temas leídos</span></div><div><b>${s.done.length}<small>/${T.length}</small></b><span>quizzes completados</span></div><div><b>${s.pct}%</b><span>promedio de tus mejores puntajes</span></div><div><b>${s.fc}<small>/${s.fct}</small></b><span>flashcards repasadas</span></div></div>
+  <h3>Por materia</h3><div class="pmats">${mats.map(m=>{const L=T.filter(t=>mat(t)===m),x=stats(L),col=(G.COL||{})[m];return `<a class="pmat" href="#${m}" style="--gc:${col}"><b>${(G.LAB||{})[m]}</b><small>Quizzes: ${x.done.length}/${L.length}${x.done.length?` · promedio ${x.pct}%`:''}</small>${bar(x.done.length/L.length*100,col)}<small>Temas leídos: ${x.read.length}/${L.length}</small>${bar(x.read.length/L.length*100,col+'99')}</a>`}).join('')}</div>
+  ${weak.length?`<h3>Para repasar (menos de 8/10)</h3><div class="ig-topics">${weak.map(t=>`<a href="#${t.id}">${esc(t.t)} · ${d.q[t.id].best}/${d.q[t.id].tot||10}</a>`).join('')}</div>`:''}
+  <h3>Tus quizzes</h3>${s.done.length?`<div class="plist">${T.filter(t=>d.q[t.id]).sort((a,b)=>d.q[b.id].at-d.q[a.id].at).map(t=>{const o=d.q[t.id];return `<a href="#${t.id}" style="--gc:${(G.COL||{})[mat(t)]}"><span>${esc(t.t)}</span><b>${o.best}/${o.tot||10}</b></a>`}).join('')}</div>`:'<p>Todavía no completas ningún quiz. Abre un tema, contesta sus 10 preguntas y aquí aparecerá tu puntaje.</p>'}
+  <p class="pnote">Tu progreso se guarda solo en este navegador y este dispositivo: no necesitas cuenta y nadie más lo ve. Si cambias de celular o borras los datos del navegador, empieza de cero.</p>
+  <button type="button" class="preset">Borrar mi progreso</button>`;
+  el.querySelector('.preset').onclick=()=>{if(confirm('¿Seguro que quieres borrar todo tu progreso? No se puede deshacer.')){MEM={q:{},fc:{},read:{}};save();try{localStorage.removeItem('gal-seen')}catch(e){}draw();homeCard()}};
+ }
+ onRoute();
+}
+
+function css(){
+ if(document.getElementById('gx-extra-css'))return;
+ const st=document.createElement('style');st.id='gx-extra-css';
+ st.textContent=`.hcard{cursor:pointer}.hcard g{transition:transform .2s}.hcard:hover g,.hcard:focus g{filter:drop-shadow(0 6px 10px rgba(0,0,0,.35))}
+.arthint{text-align:center;font-size:14px;opacity:.8;margin:6px 0 0}
+.glbar{display:grid;gap:12px;margin:12px 0 4px}.glcount{margin:0;color:var(--mut)}
+.glchips{display:flex;flex-wrap:wrap;gap:8px}
+.glchips button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--gc,#0b3f73);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.glchips button span{opacity:.7;font-weight:600}
+.glchips button[aria-pressed=true]{background:var(--gc,#0b3f73);color:#fff}
+.glq{max-width:420px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
+.gl div{border-left:4px solid var(--gc,transparent);padding-left:12px!important}
+.gltag{font-size:12px;font-weight:700;color:#fff;background:var(--gc);border-radius:99px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
+.glgo{font-weight:700;white-space:nowrap}
+.progcard{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:16px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,#0b3f73,#1d5f96);color:#fff!important;text-decoration:none}
+.progcard span{font-weight:800}.progcard b{font-weight:600}.progcard i{font-style:normal;font-weight:800;margin-left:auto}
+.bestnote{background:light-dark(#fff8e1,#3a3014);border:1px solid #ffd166;border-radius:12px;padding:10px 14px;margin:10px 0}
+.ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0 8px}
+.ptiles div{background:linear-gradient(150deg,#0b3f73,#1d5f96);color:#fff;border-radius:16px;padding:16px}
+.ptiles b{display:block;font:800 34px Fraunces,Georgia,serif}.ptiles small{font-size:18px;opacity:.75}.ptiles span{color:#d7e8f7}
+.pmats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.pmat{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gc);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
+.pmat b{color:var(--gc);font-size:18px}.pmat small{color:var(--mut)}
+.pbar{height:10px;border-radius:99px;background:light-dark(#e3e9f0,#24313f);overflow:hidden}.pbar i{display:block;height:100%;border-radius:99px}
+.plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
+.plist a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
+.pnote{color:var(--mut);margin-top:20px}
+.preset{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #c0392b;background:transparent;color:light-dark(#c0392b,#ff9a8f);font-weight:700;cursor:pointer}`;
+ document.head.appendChild(st);
+}
+
+window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}};
+})();
