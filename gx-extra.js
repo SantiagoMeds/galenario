@@ -170,6 +170,7 @@ function css(){
 .plist a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
 .pnote{color:var(--mut);margin-top:20px}
 #tema .vid>b{color:light-dark(#0b3f73,#9ff0e5)}#tema .vid a{color:light-dark(#0b3f73,#9ff0e5)}
+.imges{position:relative;line-height:0}.imges img{display:block;width:100%}.imges svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.imges.orig svg{display:none}.imgbtn{position:relative;display:block;margin:8px 0 0 auto;line-height:1.2;font-size:12px;padding:5px 10px;border-radius:999px;border:0;background:rgba(11,63,115,.88);color:#fff;cursor:pointer}
 .igf{position:relative;max-width:360px;margin:12px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .igf iframe{display:block;width:100%;height:640px;border:0}
 .igvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0 8px}
@@ -178,5 +179,24 @@ function css(){
  document.head.appendChild(st);
 }
 
-window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}};
+/* Imágenes: dibuja encima las etiquetas en español (window.GX_IMGES, de img-es.js) con botón para ver el original. */
+function imgES(){
+ const cv=document.createElement('canvas').getContext('2d');const F='"Helvetica Neue",Arial,sans-serif';
+ const ex=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const build=(img)=>{const d=(window.GX_IMGES||{})[img.dataset.k];if(!d||img.dataset.es)return;img.dataset.es=1;
+  const W=d.w,H=d.h;let g='';const hs=d.L.map(l=>l[3]).sort((a,b)=>a-b),mh=hs[hs.length>>1]||14;
+  d.L.forEach(([x,y,w,h,t,bg,fg])=>{if(!t.trim()){g+=`<rect x="${x-2}" y="${y-2}" width="${w+4}" height="${h+4}" fill="${bg}"/>`;return}
+   const fs=Math.min(h,mh*1.2)*0.9;cv.font=`${fs}px ${F}`;const tw=cv.measureText(t).width;
+   const cx=x+w/2,side=cx<W*0.4?'end':cx>W*0.6?'start':'middle';
+   const avail=side==='end'?x+w-3:side==='start'?W-3-x:2*Math.min(cx,W-cx)-6;const max=Math.min(w*1.3,avail);const fw=Math.max(Math.min(w,avail),Math.min(tw,max));
+   const rx=side==='end'?x+w-fw:side==='start'?x:cx-fw/2;const tx=side==='end'?x+w:side==='start'?x:cx;
+   g+=`<rect x="${(rx-3).toFixed(1)}" y="${(y-2).toFixed(1)}" width="${(fw+6).toFixed(1)}" height="${(h+4).toFixed(1)}" fill="${bg}"/><text x="${tx.toFixed(1)}" y="${(y+h*0.8).toFixed(1)}" font-size="${fs.toFixed(1)}" fill="${fg}" text-anchor="${side}"${tw>fw+0.5?` textLength="${fw.toFixed(1)}" lengthAdjust="spacingAndGlyphs"`:''}>${ex(t)}</text>`});
+  const wr=document.createElement('div');wr.className='imges';img.parentNode.insertBefore(wr,img);wr.appendChild(img);
+  wr.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" style="font-family:${ex(F)}">${g}</svg>`);
+  wr.insertAdjacentHTML('afterend','<button type="button" class="imgbtn">Ver original (inglés)</button>');const b=wr.nextElementSibling;b.onclick=()=>{const on=wr.classList.toggle('orig');b.textContent=on?'Ver en español':'Ver original (inglés)'}};
+ const run=()=>setTimeout(()=>document.querySelectorAll('figure.photo img[data-k]').forEach(build),60);
+ addEventListener('hashchange',run);run();
+}
+
+window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
 })();
