@@ -141,6 +141,8 @@ window.GXV_PROX={
  'linfocitos-t':'23 de diciembre',
  'hemostasia':'23 de diciembre',
  'boca-esofago':'25 de diciembre',
+ 'barrera-mucosa-gastrica':'26 de diciembre',
+ 'digestion-gastrica':'26 de diciembre',
  'potencial-de-accion':'22 de diciembre',
  'sinapsis':'22 de diciembre',
  'inmunidad-innata':'22 de diciembre',
