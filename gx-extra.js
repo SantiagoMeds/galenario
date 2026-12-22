@@ -121,6 +121,27 @@ function progreso(T,G){
  onRoute();
 }
 
+/* ===== Videos de Instagram dentro de la página ===== */
+const emb=u=>{const m=/\/(?:reel|p)\/([A-Za-z0-9_-]+)/.exec(u||'');return m?`https://www.instagram.com/reel/${m[1]}/embed/`:null};
+const frame=(u,t)=>{const e=emb(u);return e?`<div class="igf"><iframe src="${e}" title="${esc(t||'Video de @santiagomed__')}" loading="lazy" allowtransparency="true" scrolling="no"></iframe></div>`:''};
+function videos(T){
+ const byId={};T.forEach(t=>byId[t.id]=t);
+ const onRoute=()=>{const id=decodeURIComponent(location.hash.slice(1));if(!byId[id])return;
+  setTimeout(()=>{const box=document.querySelector('#tema .vid');
+   if(box&&!box.dataset.gx){box.dataset.gx=1;const L=(window.GXV||{})[id]||[];if(L[0])box.insertAdjacentHTML('beforeend',frame(L[0].u,L[0].t))}
+   const pr=(window.GXV_PROX||{})[id];
+   if(!box&&pr&&!document.querySelector('#tema .vidprox')){const q=document.querySelector('#tema .quiz')||document.querySelector('#tema .mnemo');
+    if(q)q.insertAdjacentHTML('beforebegin',`<div class="vid vidprox"><b>🎬 Este tema tiene video</b><p style="margin:4px 0 0">Sale en Instagram el ${esc(pr)}. <a href="https://www.instagram.com/santiagomed__/" target="_blank" rel="noopener">Sigue a @SantiagoMed__ para verlo →</a></p></div>`)}
+  },40)};
+ addEventListener('hashchange',onRoute);onRoute();
+ /* Pestaña Instagram: los videos más recientes. */
+ const ig=document.querySelector('#instagram .ig-grid');const L=window.GXV_IG||[];
+ if(ig&&L.length&&!document.getElementById('igvids')){
+  const topicOf=u=>Object.keys(window.GXV||{}).find(k=>byId[k]&&(window.GXV[k]||[]).some(v=>v.u===u));
+  ig.insertAdjacentHTML('afterend',`<h3 id="igvids">Mira algunos de nuestros videos</h3><div class="igvids">${L.map(v=>{const k=topicOf(v.u);return `<div>${frame(v.u,v.t)}<p><b>${esc(v.t)}</b>${k?` <a href="#${k}">Leer el tema en Galenario →</a>`:''}</p></div>`}).join('')}</div>`);
+ }
+}
+
 function css(){
  if(document.getElementById('gx-extra-css'))return;
  const st=document.createElement('style');st.id='gx-extra-css';
@@ -148,9 +169,14 @@ function css(){
 .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
 .plist a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
 .pnote{color:var(--mut);margin-top:20px}
+#tema .vid>b{color:light-dark(#0b3f73,#9ff0e5)}#tema .vid a{color:light-dark(#0b3f73,#9ff0e5)}
+.igf{position:relative;max-width:360px;margin:12px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
+.igf iframe{display:block;width:100%;height:640px;border:0}
+.igvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0 8px}
+.igvids p{margin:8px 0 0;font-size:16px}.igvids p a{font-weight:700;white-space:nowrap}
 .preset{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #c0392b;background:transparent;color:light-dark(#c0392b,#ff9a8f);font-weight:700;cursor:pointer}`;
  document.head.appendChild(st);
 }
 
-window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}};
+window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}};
 })();
