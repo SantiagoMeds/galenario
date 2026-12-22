@@ -43,19 +43,12 @@ function hero(T,G){
 
 /* Glosario: términos originales + "¿Qué es…?" de las flashcards, con su materia. */
 function glosario(T,G){
- const gl=document.getElementById('gl');if(!gl||gl.dataset.gx)return;gl.dataset.gx=1;
- const txt=T.map(t=>({t,n:norm([t.t,t.sum,(t.pts||[]).map(p=>p[0]).join(' ')].join(' '))}));
- const items=[],seen=new Set();
- const add=(term,def,t)=>{const k=norm(term).replace(/[^a-z0-9]/g,'');if(!k||seen.has(k))return;seen.add(k);items.push({term,def,t,m:t?mat(t):'general'})};
- gl.querySelectorAll('div').forEach(d=>{
-  const dt=d.querySelector('dt'),dd=d.querySelector('dd');if(!dt||!dd)return;
-  const n=norm(dt.textContent.replace(/\(.*?\)/g,'').trim());
-  const hit=txt.find(x=>norm(x.t.t).includes(n))||txt.find(x=>x.n.includes(n));
-  add(dt.textContent.trim(),dd.innerHTML,hit&&hit.t);
- });
- const re=/^¿\s*qu[ée] (?:es|son) (?:el |la |los |las |un |una )?(.+?)\?$/i;
- T.forEach(t=>(t.cards||[]).forEach(c=>{const m=re.exec(String(c[0]).trim());if(!m)return;let term=m[1].replace(/[«»"]/g,'').trim();if(term.length>48)return;term=term[0].toUpperCase()+term.slice(1);add(term,esc(c[1]),t)}));
- items.sort((a,b)=>a.term.localeCompare(b.term,'es'));
+ const ir=()=>{if(location.hash!=='#glosario')return;const gl=document.getElementById('gl');if(!gl||gl.dataset.gx)return;gl.dataset.gx=1;gl.innerHTML='<p role="status">Cargando glosario…</p>';
+  G.cargar('datos/glosario.js').then(()=>glosarioVer(G,gl),()=>{delete gl.dataset.gx;gl.innerHTML='<p>No se pudo cargar el glosario. Revisa tu conexión y vuelve a entrar.</p>'})};
+ addEventListener('hashchange',ir);ir();
+}
+function glosarioVer(G,gl){
+ const items=window.GXL.map(([term,def,m,id])=>({term,def,m,t:id?{id}:null}));
  const mats=(G.MATS||[]).filter(m=>items.some(i=>i.m===m));
  if(items.some(i=>i.m==='general'))mats.push('general');
  const lab=m=>m==='general'?'General':(G.LAB||{})[m]||m,col=m=>m==='general'?'#546e7a':(G.COL||{})[m]||'#0b3f73';
@@ -86,7 +79,7 @@ function progreso(T,G){
  /* Tema abierto = leído. */
  const onRoute=()=>{const id=cur();if(id){const d=load();if(!d.read[id]){d.read[id]=Date.now();save()}setTimeout(()=>bestNote(id),30)}
   if(location.hash==='#progreso')draw();homeCard()};
- addEventListener('hashchange',onRoute);
+ addEventListener('hashchange',onRoute);addEventListener('gx:tema',onRoute);
  /* Quiz: al terminar las 10 se guarda el puntaje. */
  document.addEventListener('change',e=>{const r=e.target;if(r.type!=='radio'||!r.closest('.qq'))return;
   setTimeout(()=>{const qz=r.closest('.quiz');if(!qz)return;const all=qz.querySelectorAll('.qq'),dn=qz.querySelectorAll('.qq[data-done]');
@@ -100,7 +93,7 @@ function progreso(T,G){
   p.innerHTML=o?`🏆 Tu mejor puntaje en este quiz: <b>${o.best}/${o.tot||10}</b> · intentos: ${o.n}${fresh?' · <b>¡Guardado!</b>':''} · <a href="#progreso">Ver mi progreso →</a>`:'Contesta las 10 preguntas y tu puntaje se guarda en <a href="#progreso">Mi progreso</a>.'}
  const stats=L=>{const d=load();const done=L.filter(t=>d.q[t.id]),read=L.filter(t=>d.read[t.id]);
   const pct=done.length?Math.round(done.reduce((s,t)=>s+d.q[t.id].best/(d.q[t.id].tot||10),0)/done.length*100):0;
-  const fc=L.reduce((s,t)=>s+Math.min((d.fc[t.id]||[]).length,(t.cards||[]).length||15),0),fct=L.reduce((s,t)=>s+((t.cards||[]).length||15),0);
+  const fc=L.reduce((s,t)=>s+Math.min((d.fc[t.id]||[]).length,(t.nc||15)),0),fct=L.reduce((s,t)=>s+((t.nc||15)),0);
   return {done,read,pct,fc,fct}};
  function homeCard(){const box=document.getElementById('subjects');if(!box)return;let c=document.getElementById('progcard');
   if(!c){c=document.createElement('a');c.id='progcard';c.href='#progreso';c.className='progcard';box.after(c)}
@@ -133,7 +126,7 @@ function videos(T){
    if(!box&&pr&&!document.querySelector('#tema .vidprox')){const q=document.querySelector('#tema .quiz')||document.querySelector('#tema .mnemo');
     if(q)q.insertAdjacentHTML('beforebegin',`<div class="vid vidprox"><b>🎬 Este tema tiene video</b><p style="margin:4px 0 0">Sale en Instagram el ${esc(pr)}. <a href="https://www.instagram.com/santiagomed__/" target="_blank" rel="noopener">Sigue a @SantiagoMed__ para verlo →</a></p></div>`)}
   },40)};
- addEventListener('hashchange',onRoute);onRoute();
+ addEventListener('gx:tema',onRoute);onRoute();
  /* Pestaña Instagram: los videos más recientes. */
  const ig=document.querySelector('#instagram .keynote')||document.querySelector('#instagram .ig-grid');const L=window.GXV_IG||[];
  if(ig&&L.length&&!document.getElementById('igvids')){
@@ -239,7 +232,7 @@ function imgES(){
   wr.insertAdjacentHTML('beforeend',`<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true" style="font-family:${ex(F)}">${g}</svg>`);
   wr.insertAdjacentHTML('afterend','<button type="button" class="imgbtn">Ver original (inglés)</button>');const b=wr.nextElementSibling;b.onclick=()=>{const on=wr.classList.toggle('orig');b.textContent=on?'Ver en español':'Ver original (inglés)'}};
  const run=()=>setTimeout(()=>document.querySelectorAll('figure.photo img[data-k]').forEach(build),60);
- addEventListener('hashchange',run);run();
+ addEventListener('gx:tema',run);run();
 }
 
 window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
