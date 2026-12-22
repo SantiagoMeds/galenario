@@ -135,10 +135,10 @@ function videos(T){
   },40)};
  addEventListener('hashchange',onRoute);onRoute();
  /* Pestaña Instagram: los videos más recientes. */
- const ig=document.querySelector('#instagram .ig-grid');const L=window.GXV_IG||[];
+ const ig=document.querySelector('#instagram .keynote')||document.querySelector('#instagram .ig-grid');const L=window.GXV_IG||[];
  if(ig&&L.length&&!document.getElementById('igvids')){
   const topicOf=u=>Object.keys(window.GXV||{}).find(k=>byId[k]&&(window.GXV[k]||[]).some(v=>v.u===u));
-  ig.insertAdjacentHTML('afterend',`<h3 id="igvids">Mira algunos de nuestros videos</h3><div class="igvids">${L.map(v=>{const k=topicOf(v.u);return `<div>${frame(v.u,v.t)}<p><b>${esc(v.t)}</b>${k?` <a href="#${k}">Leer el tema en Galenario →</a>`:''}</p></div>`}).join('')}</div>`);
+  ig.insertAdjacentHTML('afterend',`<h3 id="igvids" style="margin-top:26px">Nuestros videos más vistos</h3><p style="color:var(--mut);margin:4px 0 0">Los favoritos de la comunidad. Míralos aquí mismo y abre el tema en Galenario para estudiarlo a fondo.</p><div class="igvids">${L.map(v=>{const k=topicOf(v.u);return `<div>${frame(v.u,v.t)}<p><b>${esc(v.t)}</b>${k?` <a href="#${k}">Leer el tema en Galenario →</a>`:''}</p></div>`}).join('')}</div>`);
  }
 }
 
