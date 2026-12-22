@@ -106,7 +106,7 @@ nav a:hover{background:#ffffff1a;color:#fff}
    <svg width="40" height="40" viewBox="0 0 64 64" aria-hidden="true"><use href="#logo"/></svg>Galenario
   </a>
   <nav aria-label="Secciones">
-   <a href="#materias">Materias</a><a href="#repaso">Repaso</a><a href="#glosario">Glosario</a><a href="#fuentes">Fuentes</a><a href="#instagram">Instagram</a><a href="#progreso">Mi progreso</a><a href="#nosotros">¿Quiénes somos?</a>
+   <a href="#materias">Materias</a><a href="#modelos">Modelos 3D</a><a href="#repaso">Repaso</a><a href="#glosario">Glosario</a><a href="#fuentes">Fuentes</a><a href="#instagram">Instagram</a><a href="#progreso">Mi progreso</a><a href="#nosotros">¿Quiénes somos?</a>
   </nav>
  </div>
 </header>
@@ -347,6 +347,40 @@ nav a:hover{background:#ffffff1a;color:#fff}
  <div class="wrap">
   <div class="mhead" id="tema-head"></div>
   <div id="tema-body"></div>
+ </div>
+</section>
+
+<section data-view="modelos" id="modelos" class="band">
+<style>
+.m3cats,.m3list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.m3cats button,.m3list button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #0f8f81;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
+.m3cats button[aria-pressed=true]{background:#0b6e63;border-color:#0b6e63;color:#fff}
+.m3list button{border:1px solid var(--line);font-weight:700;font-size:16px}.m3list button[aria-pressed=true]{background:#0b3f73;color:#fff;border-color:#0b3f73}
+.m3box{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
+@media(max-width:860px){.m3box{grid-template-columns:minmax(0,1fr)}}
+.m3view{position:relative;border-radius:18px;overflow:hidden;background:#0c1b2e;border:1px solid var(--line)}
+.m3view canvas{display:block;width:100%;height:clamp(340px,68vh,680px);touch-action:none;cursor:grab;outline-offset:-3px}.m3view canvas:active{cursor:grabbing}
+@media(max-width:860px){.m3view canvas{height:58vh}}
+.m3tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:#ffd166;color:#0b2540;font-weight:800;border-radius:99px;padding:5px 14px;pointer-events:none}
+.m3load{position:absolute;inset:auto 0 45%;text-align:center;color:#fff;font-weight:700;padding:0 20px;pointer-events:none}
+.m3tag[hidden],.m3load[hidden],.m3cut[hidden]{display:none}
+.m3zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}.m3zoom button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff55;background:#0b3f73dd;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.m3side h3{margin:0}.m3side h4{margin:14px 0 6px}.m3d{margin:4px 0 0;color:var(--mut)}.m3n{color:var(--mut);font-size:15px;margin:10px 0 0}
+.m3cut{display:grid;gap:2px;margin-top:12px;font-weight:700}.m3cut input{width:100%;min-height:32px;accent-color:#0f8f81}
+.m3info{margin-top:12px;border:1px solid var(--line);border-left:5px solid #0f8f81;border-radius:12px;background:var(--card);padding:12px 14px}.m3info p{margin:4px 0 0;font-size:16px}
+.m3info div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.m3info button,.m3all{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:light-dark(#e8f1f9,#123f66);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.m3info i,.m3nm i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;flex:none}
+.m3parts{display:grid;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.m3p{display:flex;border-bottom:1px solid var(--line)}.m3p:last-child{border:0}.m3p button{border:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px;cursor:pointer}
+.m3nm{flex:1;display:flex;align-items:center;text-align:left;padding:4px 12px}.m3eye{width:48px}.m3p.on{background:light-dark(#fff3cd,#3a3014)}.m3p.off .m3nm{opacity:.45;text-decoration:line-through}.m3p.off .m3eye{opacity:.3}
+.m3all{margin-top:10px}
+</style>
+ <div class="wrap">
+  <nav class="crumbs"><button type="button" class="back">← Regresar</button> <a href="#inicio">Inicio</a> › <b>Modelos 3D</b></nav>
+  <h2>Modelos 3D</h2>
+  <p>Arrastra para girar, pellizca o usa los botones + y − para acercar, y toca cualquier parte para saber qué es.</p>
+  <div id="m3"></div>
+  <p style="color:var(--mut);font-size:15px;margin-top:22px"><b>Créditos.</b> Modelos anatómicos: BodyParts3D, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>; se simplificaron y colorearon para esta página, y se comparten con la misma licencia. Células, virus y ADN: esquemas propios de Galenario, no están a escala. Los colores son para distinguir las partes, no son los reales.</p>
  </div>
 </section>
 
@@ -1054,13 +1088,14 @@ $(m).addEventListener('change',e=>{
 });
 });
 
-const MATS=window.GX?GX.MATS:['fisiologia','anatomia','bioquimica','embriologia'],PAGES=MATS.concat(['repaso','glosario','fuentes','instagram','nosotros','progreso']);
+const MATS=window.GX?GX.MATS:['fisiologia','anatomia','bioquimica','embriologia'],PAGES=MATS.concat(['repaso','glosario','fuentes','instagram','nosotros','progreso','modelos']);
 let curV='';
 function route(){
  const h=decodeURIComponent(location.hash.slice(1));let v='home',tgt=null;const t=T.find(t=>t.id===h);
  let col=null;if(t){v='tema';col=mat(t);showTopic(t);}
  else if(PAGES.includes(h)){v=h;if(MATS.includes(h))show(h);}
  else if(h.startsWith('m/')){const p=h.split('/');if(MATS.includes(p[1])){v=p[1];show(p[1],p[2],p[3]);}}
+ else if(h.startsWith('modelos/'))v='modelos';
  else if(h.startsWith('src-')){v='fuentes';tgt=document.getElementById(h);}
  else if(h==='materias'){tgt=$('materias');}
  const same=v===curV;curV=v;
@@ -1077,6 +1112,7 @@ document.querySelectorAll('.tsearch').forEach(inp=>inp.addEventListener('input',
 addEventListener('scroll',()=>{tb.classList.toggle('show',scrollY>600);},{passive:true});
 document.querySelectorAll('.subj.on').forEach(c=>c.addEventListener('click',e=>{if(e.target.closest('a'))return;const a=c.querySelector('a');if(a)location.hash=a.getAttribute('href');}));}
 
+window.GX_T=T;
 if(window.GX)GX.repaso({T,GROUPS,secOf,mat});
 
 
@@ -1090,5 +1126,6 @@ $('q').addEventListener('input',e=>{
 }
 </script>
 <script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+<script src="modelos3d-datos.js"></script><script src="modelos3d-celulas.js"></script><script src="modelos3d.js"></script>
 </body>
 </html>
