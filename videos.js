@@ -121,6 +121,7 @@ window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucoli
 window.GXV_PROX={
  'termorregulacion-fiebre':'22 de diciembre',
  'linfocitos-t':'23 de diciembre',
- 'hemostasia':'23 de diciembre'
+ 'hemostasia':'23 de diciembre',
+ 'boca-esofago':'25 de diciembre'
 };
 })();
