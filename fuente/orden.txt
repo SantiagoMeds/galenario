@@ -12,3 +12,5 @@ temas3-b.js
 temas3-c.js
 temas-videos26.js
 temas-videos27.js
+temas4-a.js
+temas4-b.js

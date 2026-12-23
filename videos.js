@@ -73,7 +73,9 @@ const V={
  emb7:v('Del cigoto al bebé (Ep. 7): la neurulación','DgdJktlt7Mw'),
  emb10:v('Del cigoto al bebé (Ep. 10): la organogénesis','Dgk9VIYxWzL'),
  rcp:v('RCP y desfibrilación: qué hace cada una','DhGrptINmI-'),
- bypass:v('Bypass gástrico en Y de Roux explicado','DhHb91Thwmp')
+ bypass:v('Bypass gástrico en Y de Roux explicado','DhHb91Thwmp'),
+ fiebre:v('¿La fiebre es tu enemiga o tu aliada?','DhRE0eoNx7Z'),
+ defensas2:v('Defensas vs. virus (Ep. 2): macrófagos y células NK','DhRiyp1hSfl')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -98,7 +100,7 @@ window.GXV={
  'covid-19':[V.covid1,V.covid2,V.covid3],
  'anticuerpos-memoria':[V.covid3],
  'resfriado-comun':[V.frio],
- 'inmunidad-innata':[V.defensas1,V.inmune],
+ 'inmunidad-innata':[V.defensas2,V.defensas1,V.inmune],
  'linfocitos-t':[V.inmune],
  'hernia-discal':[V.hernia],
  'columna-vertebral':[V.escoliosis],
@@ -138,7 +140,15 @@ window.GXV={
  'nervio-facial':[V.parpado,V.caraMus],
  'sinapsis':[V.potencial,V.impulsos],
  'trombosis-venosa-profunda':[V.venas],
- 'vacunas':[V.covid3]
+ 'vacunas':[V.covid3],
+ 'termorregulacion-fiebre':[V.fiebre],
+ 'venas-miembro-inferior':[V.venas],
+ 'articulaciones-sinoviales':[V.dedos],
+ 'aminoacidos-ciclo-urea':[V.metab7],
+ 'paracetamol':[V.paracetamol],
+ 'enfermedad-renal-cronica':[V.renal],
+ 'paro-cardiorrespiratorio':[V.rcp],
+ 'reparacion-osea':[V.hueso]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -225,13 +235,11 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'termorregulacion-fiebre':'22 de diciembre',
  'linfocitos-t':'23 de diciembre',
  'hemostasia':'23 de diciembre',
  'boca-esofago':'25 de diciembre',
  'barrera-mucosa-gastrica':'26 de diciembre',
  'digestion-gastrica':'26 de diciembre',
- 'inmunidad-innata':'22 de diciembre',
  'trombosis-venosa-profunda':'23 de diciembre',
  'organos-linfoides':'23 de diciembre',
  'funcion-hepatica':'24 de diciembre',
@@ -240,6 +248,9 @@ window.GXV_PROX={
  'metabolismo-glucogeno':'25 de diciembre',
  'pancreas-endocrino':'25 de diciembre',
  'microbiota-intestinal':'27 de diciembre',
- 'absorcion-intestinal':'27 de diciembre'
+ 'absorcion-intestinal':'27 de diciembre',
+ 'estructura-bacteriana':'28 de diciembre',
+ 'virus-replicacion':'28 de diciembre',
+ 'nefrona':'29 de diciembre'
 };
 })();
