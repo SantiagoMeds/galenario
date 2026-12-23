@@ -157,9 +157,9 @@ window.GXV_FUT=[
  ["2026-12-26T11:00","Cómo funciona tu estómago sin digerirse solo","barrera-mucosa-gastrica"],
  ["2026-12-26T16:00","¿Tomar agua fría con grasa 'tapa' venas?"],
  ["2026-12-26T20:30","Viaje de la comida (Ep. 2): Ácido en el estómago","digestion-gastrica"],
- ["2026-12-27T11:00","Microbiota intestinal explicada fácil"],
+ ["2026-12-27T11:00","Microbiota intestinal explicada fácil","microbiota-intestinal"],
  ["2026-12-27T16:00","¿Por qué te ruge la panza cuando tienes hambre?"],
- ["2026-12-27T20:30","Viaje de la comida (Ep. 3): Intestino y absorción"],
+ ["2026-12-27T20:30","Viaje de la comida (Ep. 3): Intestino y absorción","absorcion-intestinal"],
  ["2026-12-28T11:00","Diferencia entre bacteria, virus y hongo"],
  ["2026-12-28T16:00","¿Por qué los antibióticos no curan la gripa?"],
  ["2026-12-28T20:30","Viaje de la comida (Ep. 4): Hígado y reserva","funcion-hepatica"],
@@ -238,6 +238,8 @@ window.GXV_PROX={
  'metabolismo-bilirrubina':'24 de diciembre',
  'anticuerpos-memoria':'24 de diciembre',
  'metabolismo-glucogeno':'25 de diciembre',
- 'pancreas-endocrino':'25 de diciembre'
+ 'pancreas-endocrino':'25 de diciembre',
+ 'microbiota-intestinal':'27 de diciembre',
+ 'absorcion-intestinal':'27 de diciembre'
 };
 })();
