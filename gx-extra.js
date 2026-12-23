@@ -235,5 +235,8 @@ function imgES(){
  addEventListener('gx:tema',run);run();
 }
 
-window.GXE=function(c){const G=window.GX||{};css();try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
+/* Dato Médico del día: sale de fuente/dato-dia.json; lo cambia la tanda nocturna. */
+function dato(T){const a=document.getElementById('dato'),d=(window.GXD||{}).D,t=d&&T.find(x=>x.id===d.id);if(!a||!t)return;
+ a.href='#'+t.id;a.innerHTML=`<b>Dato Médico del día</b><span>${esc(d.d)}</span><i>Abrir el tema: ${esc(t.t)} →</i>`;a.hidden=false}
+window.GXE=function(c){const G=window.GX||{};css();try{dato(c.T)}catch(e){console.error(e)}try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
 })();
