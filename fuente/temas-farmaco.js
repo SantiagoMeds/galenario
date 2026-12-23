@@ -20,7 +20,7 @@
  cap:"De la unión del fármaco a su efecto clínico.",
  pts:[["Un agonista se une al receptor y lo activa; un antagonista se une y no lo activa, bloqueando al agonista.","katzung"],
  ["La afinidad es qué tan fácilmente un fármaco se une a su receptor; la eficacia es qué tan grande es el efecto máximo que puede producir.","goodman"],
- ["La potencia se mide con la CE50 (dosis que logra la mitad del efecto máximo): a menor CE50, más potente es el fármaco.","katzung"],
+ ["La potencia se mide con la CE50 (concentración que logra la mitad del efecto máximo): a menor CE50, más potente es el fármaco.","katzung"],
  ["Un antagonista competitivo desplaza la curva dosis-respuesta a la derecha sin bajar el efecto máximo; uno no competitivo baja el efecto máximo.","goodman"],
  ["El índice terapéutico compara la dosis tóxica con la eficaz: cuanto más estrecho, más cuidado se necesita (ej. digoxina, litio, warfarina).","katzung"]],
  mn:"«Afinidad = se pega; eficacia = qué tanto hace; potencia = con cuánto poco lo hace».",
