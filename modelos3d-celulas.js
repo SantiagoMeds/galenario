@@ -115,15 +115,49 @@ D.sarcomero=()=>{const H=[],g=.2;for(let i=-3;i<=3;i++)for(let j=-3;j<=3;j++){co
  ['Cabezas de miosina','#ff8a80','Se unen a la actina, giran y la jalan; después se sueltan con una nueva molécula de ATP.',join(heads)],
  ['Línea M','#9575cd','Mantiene alineados los filamentos de miosina al centro.',disc(0,.66,.018),{a:.6}],
  ['Titina','#a5d6a7','Proteína elástica gigante que centra la miosina y ayuda a que el músculo recupere su forma.',join(tit)]]};
+/* Bloque de piel: láminas cerradas entre dos superficies y, al frente, las estructuras en relieve. */
+D.piel=()=>{const X0=-1.15,X1=1.15,Z0=-.85,cara=(f,nu,nv,d)=>{const m=grid(f,nu,nv),n=[0,0,0];m.F.forEach(t=>{const[a,b,c]=t.map(i=>m.V[i]),k=cr(b.map((x,i)=>x-a[i]),c.map((x,i)=>x-a[i]));n[0]+=k[0];n[1]+=k[1];n[2]+=k[2]});if(n[0]*d[0]+n[1]*d[1]+n[2]*d[2]<0)m.F=m.F.map(t=>[t[0],t[2],t[1]]);return m};
+ const L=(top,bot)=>{const x=u=>X0+(X1-X0)*u,z=v=>Z0*(1-v),m=(a,b,t)=>a+(b-a)*t;return join(cara((u,v)=>[x(u),top(x(u),z(v)),z(v)],110,16,[0,1,0]),cara((u,v)=>[x(u),bot(x(u),z(v)),z(v)],110,16,[0,-1,0]),cara((u,v)=>[x(u),m(top(x(u),0),bot(x(u),0),v),0],110,5,[0,0,1]),cara((u,v)=>[x(u),m(top(x(u),Z0),bot(x(u),Z0),v),Z0],110,2,[0,0,-1]),...[[X0,-1],[X1,1]].map(([q,s])=>cara((u,v)=>[q,m(top(q,z(u)),bot(q,z(u)),v),z(u)],16,5,[s,0,0])))};
+ const pap=(x,z)=>.04*Math.cos(x*19)*(.75+.25*Math.cos(z*17)),sup=(x,z)=>.95+.012*Math.sin(x*9+z*4)+.006*Math.sin(x*23-z*15),b=(d,w)=>(x,z)=>sup(x,z)*(1-w)+.95*w-d+w*pap(x,z),pl=(y,a=0)=>(x,z)=>y+a*Math.sin(x*4+z*3);
+ const s1=b(.075,.15),s2=b(.125,.4),s3=b(.225,.8),s4=b(.275,1),pr=pl(.47,.015),rh=pl(-.18,.03),hm=pl(-.92,.02);
+ const px=t=>-.72+.4*t,py=t=>-.36+1.3*t,fol=t=>[px(t),py(t),.0],pelo=(x,z,h)=>tube([[x-.03,.93,z],[x+.05,.93+h*.5,z],[x+.16,.93+h,z+.02]],t=>.02*(1-.7*t),8,10);
+ const gl=[];for(let i=0;i<44;i++){const t=i/43,a=t*TAU*4.3;gl.push([.72+.15*Math.cos(a)*(1-.3*Math.sin(t*9)),-.42+.12*Math.sin(a*1.0+t*5)+.08*(t-.5),.03+.06*Math.sin(a*1.7)])}
+ const duc=[gl[43],[.72,-.16,.03],[.75,.15,.03],[.7,.45,.03],[.73,.64,.03]];for(let i=0;i<=14;i++){const t=i/14;duc.push([.73+.028*Math.cos(t*TAU*2.5),.69+t*.27,.03+.02*Math.sin(t*TAU*2.5)])}
+ const asa=(x,dz)=>[[x-.05,.42,dz],[x-.022,.56,dz+.01],[x-.016,.655,dz+.015]],crestas=[-2,-1,0,1,2,3].map(k=>k*TAU/19).filter(x=>Math.abs(x-.73)>.12&&Math.abs(x+.3)>.12);
+ const plexo=(y0,y1,o,r)=>join(tube([[X0,y0,.03+o],[-.5,y0+.03,.03+o],[.1,y0-.03,.03+o],[.6,y0+.02,.0+o],[X1,y0,.03+o]],r,10,40),tube([[.02+o*3,y0,.03+o],[.0+o*3,(y0+y1)/2,.045+o],[.06+o*3,y1,.03+o]],r*.7,8,14),tube([[X0,y1,.02+o],[-.55,y1-.02,.03+o],[.06,y1,.03+o],[.6,y1-.02,.02+o],[X1,y1,.02+o]],r*.5,8,40));
+ const adi=[];for(let r=0;r<6;r++)for(let i=0;i<17;i++){const x=-1.07+i*.134+(r&1?.067:0),y=-.28-r*.112;if(x>1.1||Math.hypot(x-.72,(y+.42))<.23||Math.hypot(x-.18,(y+.55)*1.4)<.2||Math.hypot(x+.72,y+.36)<.13)continue;adi.push(sph([x+.012*Math.sin(i*7+r),y+.01*Math.cos(i*5),.0],[.068,.06,.06],12))}
+ const pac=[0,1,2,3].map(i=>{const k=1-.22*i;return sph([.18,-.55,.02+i*.028],[.13*k,.085*k,.075],26)});
+ const en=(f,n,r,z=.004)=>dots(n,r,i=>{const x=X0+.05+(X1-X0-.1)*(i+.5)/n;return[x,f(x,0),z]},9);
+ return[['Estrato córneo','#e9cda9','La capa de más afuera. Son células muertas, planas y llenas de queratina que se desprenden todo el tiempo. Forma la barrera contra el agua y los microbios.',L(sup,s1),{g:'Epidermis'}],
+ ['Estrato granuloso','#d8a07c','Sus células fabrican queratina y lípidos que sellan la piel; después pierden el núcleo.',L(s1,s2),{g:'Epidermis'}],
+ ['Estrato espinoso','#c67d6c','Varias filas de queratinocitos unidos por desmosomas, que le dan resistencia. Aquí hay células de Langerhans, que vigilan a los microbios.',L(s2,s3),{g:'Epidermis'}],
+ ['Estrato basal','#8a4a63','La capa más profunda de la epidermis. Sus células se dividen y renuevan la piel. También contiene melanocitos y células de Merkel.',L(s3,s4),{g:'Epidermis'}],
+ ['Melanocitos','#3d2418','Fabrican melanina, el pigmento que da color a la piel y protege el ADN de la luz ultravioleta.',en((x,z)=>(s3(x,z)+s4(x,z))/2,15,.017),{g:'Epidermis'}],
+ ['Dermis papilar','#f2b3a6','Tejido conectivo laxo. Sus papilas encajan con la epidermis y le llevan nutrientes, porque la epidermis no tiene vasos.',L(s4,pr),{g:'Dermis'}],
+ ['Dermis reticular','#e4938a','La parte más gruesa de la dermis. Sus fibras de colágeno y elastina dan firmeza y elasticidad.',L(pr,rh),{g:'Dermis'}],
+ ['Hipodermis','#e2b85a','Tejido subcutáneo que une la piel con lo que está debajo. Muchos autores no la cuentan como parte de la piel.',L(rh,hm),{g:'Hipodermis (tejido graso)'}],
+ ['Adipocitos','#f8dc84','Células que guardan grasa. Dan energía, aíslan del frío y amortiguan los golpes.',join(adi),{g:'Hipodermis (tejido graso)'}],
+ ['Músculo','#b0473c','No es parte de la piel: está debajo de la hipodermis, cubierto por su fascia.',L(hm,pl(-1.2)),{g:'Debajo de la piel'}],
+ ['Pelo','#4a3020','Hecho de queratina. Crece desde el bulbo del folículo.',join(tube([fol(.03),fol(.3),fol(.6),fol(.95),[-.24,1.2,.03],[-.12,1.42,.06]],t=>.03*(1-.55*t),10,40),pelo(-.75,-.45,.36),pelo(.15,-.6,.4),pelo(.6,-.4,.34),pelo(-.2,-.7,.38)),{g:'Anexos de la piel'}],
+ ['Folículo piloso','#c2694f','Vaina que rodea la raíz del pelo. En el fondo, el bulbo recibe vasos y fabrica el pelo.',join(tube([fol(.0),fol(.25),fol(.5),fol(.75),fol(.99)],t=>.07-.012*t,16,30),sph(fol(0),[.1,.1,.09],22)),{g:'Anexos de la piel',a:.55}],
+ ['Glándula sebácea','#f6e27f','Produce sebo, una grasa que lubrica el pelo y la piel. Desemboca en el folículo.',join([[-.36,.36,.05,.062],[-.3,.3,.06,.055],[-.38,.27,.05,.05],[-.29,.39,.05,.05],[-.42,.4,.03,.045]].map(p=>sph([p[0],p[1],p[2]],p[3],16))),{g:'Anexos de la piel'}],
+ ['Músculo erector del pelo','#b8433a','Músculo liso que levanta el pelo con el frío o el miedo: es lo que pone la piel de gallina.',tube([[-.57,.03,.04],[-.38,.15,.05],[-.17,.36,.04],[-.08,.57,.03]],t=>.03-.01*t,10,20),{g:'Anexos de la piel'}],
+ ['Glándula sudorípara ecrina','#5fb6d9','Fabrica el sudor, que enfría el cuerpo al evaporarse. Su conducto se abre en un poro.',join(tube(gl,.03,9,200),tube(duc,.019,9,110)),{g:'Anexos de la piel'}],
+ ['Arterias y capilares','#e0383c','Llevan oxígeno y nutrientes a la dermis. Al dilatarse dejan salir calor; al cerrarse, lo conservan.',join(plexo(-.2,.42,0,.034),...crestas.map(x=>tube(asa(x,.015),.008,6,12))),{g:'Vasos y nervios'}],
+ ['Venas','#3f6fd6','Regresan la sangre de la piel.',join(plexo(-.28,.37,.022,.036),...crestas.map(x=>tube(asa(x,.015).map(p=>[2*x-p[0],p[1],p[2]]),.008,6,12))),{g:'Vasos y nervios'}],
+ ['Nervios','#f4d35e','Traen a la médula el tacto, el dolor y la temperatura. Hay terminaciones libres que llegan hasta la epidermis.',join(tube([[X0,-.72,.05],[-.4,-.74,.06],[.1,-.7,.07],[.5,-.75,.06],[X1,-.72,.05]],.026,9,40),tube([[-.05,-.72,.06],[.0,-.6,.06],[.07,-.55,.05]],.014,8,12),tube([[.3,-.72,.06],[.42,-.2,.06],[.36,.2,.06],[.34,.5,.05],[.33,.6,.04]],.013,8,24),tube([[.36,.2,.06],[.47,.45,.05],[.51,.66,.03],[.5,.76,.02]],.008,7,18)),{g:'Vasos y nervios'}],
+ ['Corpúsculo de Meissner','#8fd18a','Siente el tacto ligero. Está en las papilas dérmicas, sobre todo en yemas de los dedos, palmas, plantas y labios.',join([0,1,2,3,4].map(i=>sph([.331,.6+i*.02,.03],[.03-.004*Math.abs(i-2),.013,.022],14))),{g:'Vasos y nervios'}],
+ ['Corpúsculo de Pacini','#c9b3e6','Siente la presión profunda y la vibración. Está hecho de capas, como una cebolla.',join(pac),{g:'Vasos y nervios'}]]};
 window.M3C=D;
 window.M3S.push(
- {id:'celula-animal',c:'celulas',t:'Célula animal',i:'🔬',d:'La célula por dentro, con sus organelos. Mueve el corte para abrir o cerrar la membrana.',cell:'animal',cut:.5,y:.35,k:['sinapsis','respiracion-celular','ciclo-celular-mitosis']},
- {id:'neurona',c:'celulas',t:'Neurona',i:'⚡',d:'Recibe señales por las dendritas y las envía por el axón.',cell:'neurona',y:.2,k:['potencial-de-accion','sinapsis','tejido-nervioso','bomba-sodio-potasio']},
- {id:'celulas-sangre',c:'celulas',t:'Células de la sangre',i:'🩸',d:'Glóbulos rojos, glóbulos blancos y plaquetas.',cell:'sangre',cut:.5,y:.15,k:['celulas-sangre','grupos-sanguineos','hemoglobina','inmunidad-innata','linfocitos-t','hemostasia']},
- {id:'enterocito',c:'celulas',t:'Enterocito',i:'🌾',d:'La célula del intestino que absorbe los nutrientes.',cell:'enterocito',cut:.5,y:.4,k:['tejido-epitelial','histologia-tubo-digestivo']},
- {id:'sarcomero',c:'celulas',t:'Sarcómero',i:'💪',d:'La unidad que se acorta cuando un músculo se contrae.',cell:'sarcomero',y:.45,k:['tejido-muscular']},
- {id:'espermatozoide',c:'celulas',t:'Espermatozoide',i:'🧬',d:'El gameto masculino, con cabeza, pieza intermedia y cola.',cell:'espermatozoide',y:.3,k:['fecundacion','gametogenesis-meiosis']},
- {id:'bacteria',c:'celulas',t:'Bacteria',i:'🦠',d:'Célula procariota: no tiene núcleo ni organelos con membrana.',cell:'bacteria',cut:.5,y:.35,k:['estructura-bacteriana','betalactamicos']},
- {id:'coronavirus',c:'celulas',t:'Coronavirus',i:'👑',d:'No es una célula: necesita entrar en una para multiplicarse.',cell:'coronavirus',cut:.62,y:.4,k:['covid-19','virus-replicacion','vacunas']},
- {id:'adn',c:'celulas',t:'ADN',i:'🧬',d:'La doble hélice y sus pares de bases.',cell:'adn',k:['acidos-nucleicos','replicacion-adn','transcripcion']});
+ {id:'piel-capas',c:'organos',t:'Capas de la piel',d:'Un bloque de piel visto por dentro: epidermis, dermis e hipodermis, con el pelo, las glándulas, los vasos y los nervios. Oculta una capa con el ojito para ver lo que hay detrás.',cell:'piel',lab:1,y:.42,pi:.2,k:[],n:'Es un esquema: no está a escala y la epidermis se ve más gruesa de lo que es. Representa piel con pelo; el estrato lúcido solo existe en la piel gruesa de palmas y plantas, y ahí es donde más abundan los corpúsculos de Meissner.'},
+ {id:'celula-animal',c:'celulas',t:'Célula animal',d:'La célula por dentro, con sus organelos. Mueve el corte para abrir o cerrar la membrana.',cell:'animal',cut:.5,y:.35,k:['sinapsis','respiracion-celular','ciclo-celular-mitosis']},
+ {id:'neurona',c:'celulas',t:'Neurona',d:'Recibe señales por las dendritas y las envía por el axón.',cell:'neurona',y:.2,k:['potencial-de-accion','sinapsis','tejido-nervioso','bomba-sodio-potasio']},
+ {id:'celulas-sangre',c:'celulas',t:'Células de la sangre',d:'Glóbulos rojos, glóbulos blancos y plaquetas.',cell:'sangre',cut:.5,y:.15,k:['celulas-sangre','grupos-sanguineos','hemoglobina','inmunidad-innata','linfocitos-t','hemostasia']},
+ {id:'enterocito',c:'celulas',t:'Enterocito',d:'La célula del intestino que absorbe los nutrientes.',cell:'enterocito',cut:.5,y:.4,k:['tejido-epitelial','histologia-tubo-digestivo']},
+ {id:'sarcomero',c:'celulas',t:'Sarcómero',d:'La unidad que se acorta cuando un músculo se contrae.',cell:'sarcomero',y:.45,k:['tejido-muscular']},
+ {id:'espermatozoide',c:'celulas',t:'Espermatozoide',d:'El gameto masculino, con cabeza, pieza intermedia y cola.',cell:'espermatozoide',y:.3,k:['fecundacion','gametogenesis-meiosis']},
+ {id:'bacteria',c:'celulas',t:'Bacteria',d:'Célula procariota: no tiene núcleo ni organelos con membrana.',cell:'bacteria',cut:.5,y:.35,k:['estructura-bacteriana','betalactamicos']},
+ {id:'coronavirus',c:'celulas',t:'Coronavirus',d:'No es una célula: necesita entrar en una para multiplicarse.',cell:'coronavirus',cut:.62,y:.4,k:['covid-19','virus-replicacion','vacunas']},
+ {id:'adn',c:'celulas',t:'ADN',d:'La doble hélice y sus pares de bases.',cell:'adn',k:['acidos-nucleicos','replicacion-adn','transcripcion']});
 })();

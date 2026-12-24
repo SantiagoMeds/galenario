@@ -347,7 +347,7 @@ header .brand,footer .brand{color:#fff}[data-view=home]:not(#inicio) h2::after{c
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}.btns{flex-direction:row;flex-wrap:wrap}}
 </style>
-<script src="datos/indice.js?v=30c42b62"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=6e5e76e0"></script><script src="videos.js?v=3c7c1ab1"></script><section data-view="tema" id="tema" class="band mat">
+<script src="datos/indice.js?v=dec0cf59"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=6e5e76e0"></script><script src="videos.js?v=3c7c1ab1"></script><section data-view="tema" id="tema" class="band mat">
  <div class="wrap">
   <div class="mhead" id="tema-head"></div>
   <div id="tema-body"></div>
@@ -356,38 +356,42 @@ header .brand,footer .brand{color:#fff}[data-view=home]:not(#inicio) h2::after{c
 
 <section data-view="modelos" id="modelos" class="band">
 <style>
-.m3cats,.m3list{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.m3cats button,.m3list button{min-height:44px;padding:0 16px;border-radius:99px;border:2px solid #d4a02a;background:var(--card);color:var(--ink);font:inherit;font-weight:800;cursor:pointer}
-.m3cats button[aria-pressed=true]{background:#071530;border-color:#071530;color:#fff}
-.m3list button{border:1px solid var(--line);font-weight:700;font-size:16px}.m3list button[aria-pressed=true]{background:#071530;color:#fff;border-color:#071530}
+.m3b{display:grid;gap:10px;margin-top:12px}.m3b.dos{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}#m3mas .m3b{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.m3b a{display:flex;align-items:center;min-height:62px;padding:10px 18px;background:var(--card);color:var(--ink);border:1px solid var(--line);border-left:6px solid #d4a02a;border-radius:14px;font:700 21px/1.2 Fraunces,Georgia,serif;text-decoration:none;transition:transform .15s,box-shadow .15s}.m3b a:hover{transform:translateY(-2px);box-shadow:0 8px 20px rgba(0,0,0,.14)}.m3b a.oro{background:#d4a02a;color:#030a1a;border-color:#d4a02a}
+/* par: modelo a la izquierda y opciones a la derecha · uno: visor completo con su lista de partes */
+#m3caja.par{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:26px;align-items:start;margin-top:12px}#m3caja.par #m3{order:-1;position:sticky;top:84px}.par .m3box{display:block;margin:0}.par .m3side{display:none}.par .m3view canvas{height:clamp(340px,60vh,640px)}.par .m3h{margin-top:0}
+@media(max-width:860px){#m3caja.par{grid-template-columns:minmax(0,1fr);gap:18px}#m3caja.par #m3{position:static}.m3b.dos{grid-template-columns:repeat(2,minmax(0,1fr))}.m3b.dos a{font-size:18px;padding:10px 12px;overflow-wrap:anywhere;hyphens:auto}}
+.m3caps{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:12px;background:#071530}.m3caps[hidden]{display:none}.m3caps button{flex:1 0 auto;min-height:46px;padding:0 16px;border-radius:99px;border:2px solid #d4a02a;background:transparent;color:#fff;font:inherit;font-size:17px;font-weight:700;cursor:pointer}.m3caps button[aria-pressed=true]{background:#d4a02a;color:#030a1a}
+.m3h{font-size:clamp(28px,4vw,38px);margin:6px 0 6px}.m3s{font-size:26px;margin:32px 0 0;padding-bottom:8px;border-bottom:3px solid #d4a02a}.m3p0{font-size:19px;margin:0}#m3mas{margin-top:34px}#m3cr{display:contents}#m3cr a{padding:4px 0}
 .m3box{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:18px;margin-top:16px;align-items:start}
 @media(max-width:860px){.m3box{grid-template-columns:minmax(0,1fr)}}
 .m3view{position:relative;border-radius:18px;overflow:hidden;background:#081530;border:1px solid var(--line)}
 .m3view canvas{display:block;width:100%;height:clamp(340px,68vh,680px);touch-action:none;cursor:grab;outline-offset:-3px}.m3view canvas:active{cursor:grabbing}
 @media(max-width:860px){.m3view canvas{height:58vh}}
-.m3tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 24px);background:#f0c04a;color:#030a1a;font-weight:800;border-radius:99px;padding:5px 14px;pointer-events:none}
+.m3tag{position:absolute;left:12px;top:12px;max-width:calc(100% - 84px);background:#f0c04a;color:#030a1a;font-weight:800;border-radius:99px;padding:5px 14px;pointer-events:none}
 .m3load{position:absolute;inset:auto 0 45%;text-align:center;color:#fff;font-weight:700;padding:0 20px;pointer-events:none}
-.m3lab{position:absolute;inset:0;overflow:hidden;pointer-events:none}.m3lab span{position:absolute;left:0;top:0;white-space:nowrap;font-size:11px;font-weight:700;line-height:1;color:#fff;background:rgba(0,16,48,.72);border-radius:99px;padding:4px 7px}
-.m3opt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.m3opt button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:14px;cursor:pointer}.m3opt button[aria-pressed=true]{background:#f0c04a;color:#030a1a;border-color:#f0c04a}.m3opt button[hidden]{display:none}
-.m3g{padding:0 6px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0 4px;font-size:13px;color:var(--mut)}.m3g button{min-width:40px;min-height:36px;border:0;background:none;cursor:pointer;font-size:16px}.m3dib{font-size:14px;color:var(--mut);font-style:italic}
+.m3lab{position:absolute;inset:0;overflow:hidden;pointer-events:none}.m3lab span{position:absolute;left:0;top:0;white-space:nowrap;font-size:13.5px;font-weight:700;line-height:1;color:#fff;background:rgba(0,16,48,.8);border-radius:99px;padding:5px 8px}
+.m3opt{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}.m3opt button{min-height:40px;padding:6px 14px;border-radius:99px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer}.m3opt button[aria-pressed=true]{background:#f0c04a;color:#030a1a;border-color:#f0c04a}.m3opt button[hidden]{display:none}
+.m3g{padding:0 6px 0 14px;display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;padding-block:8px;font-size:20px;line-height:1.2;color:var(--ink);background:light-dark(#e8f1f9,#13294d);border-left:5px solid #d4a02a;position:sticky;top:0;z-index:1}.m3g button{min-width:44px;min-height:44px;border:0;background:none;color:inherit;cursor:pointer}.m3g svg,.m3eye svg{display:block;margin:auto}.m3eye .no,.m3g .no{display:none}.m3p.off .no{display:inline}.m3dib{font-size:14px;color:var(--mut);font-style:italic}
 .m3tag[hidden],.m3load[hidden],.m3cut[hidden]{display:none}
-.m3zoom{position:absolute;right:12px;bottom:12px;display:grid;gap:6px}.m3zoom button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff55;background:#071530dd;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
-.m3side h3{margin:0}.m3side h4{margin:14px 0 6px}.m3d{margin:4px 0 0;color:var(--mut)}.m3n{color:var(--mut);font-size:15px;margin:10px 0 0}
+.m3zoom{position:absolute;right:12px;top:12px;display:grid;gap:6px}.m3zoom button{width:44px;height:44px;border-radius:12px;border:1px solid #ffffff55;background:#071530dd;color:#fff;font-size:22px;font-weight:700;cursor:pointer}
+.m3side h3{margin:0;font-size:30px}.m3side h4{margin:18px 0 8px;font-size:22px}.m3d{margin:4px 0 0;color:var(--mut)}.m3n{color:var(--mut);font-size:15px;margin:10px 0 0}
 .m3cut{display:grid;gap:2px;margin-top:12px;font-weight:700}.m3cut input{width:100%;min-height:32px;accent-color:#d4a02a}
-.m3info{margin-top:12px;border:1px solid var(--line);border-left:5px solid #d4a02a;border-radius:12px;background:var(--card);padding:12px 14px}.m3info p{margin:4px 0 0;font-size:16px}
+.m3info{margin-top:12px;border:1px solid var(--line);border-left:5px solid #d4a02a;border-radius:12px;background:var(--card);padding:12px 14px}.m3info>b{font-size:21px}.m3info p{margin:4px 0 0;font-size:18px}
 .m3info div{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.m3info button,.m3all{min-height:42px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:light-dark(#e8f1f9,#13294d);color:var(--ink);font:inherit;font-size:16px;font-weight:700;cursor:pointer}
 .m3info i,.m3nm i{display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:8px;vertical-align:-1px;flex:none}
-.m3parts{display:grid;max-height:300px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
-.m3p{display:flex;border-bottom:1px solid var(--line)}.m3p:last-child{border:0}.m3p button{border:0;background:none;color:var(--ink);font:inherit;font-size:16px;min-height:44px;cursor:pointer}
+.m3parts{display:grid;max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--card)}
+.m3p{display:flex;border-bottom:1px solid var(--line)}.m3p:last-child{border:0}.m3p button{border:0;background:none;color:var(--ink);font:inherit;font-size:18px;min-height:48px;cursor:pointer}
 .m3nm{flex:1;display:flex;align-items:center;text-align:left;padding:4px 12px}.m3eye{width:48px}.m3p.on{background:light-dark(#fff3cd,#3a3014)}.m3p.off .m3nm{opacity:.45;text-decoration:line-through}.m3p.off .m3eye{opacity:.3}
 .m3all{margin-top:10px}
 </style>
  <div class="wrap">
-  <nav class="crumbs"><button type="button" class="back">← Regresar</button> <a href="#inicio">Inicio</a> › <b>Modelos 3D</b></nav>
+  <nav class="crumbs"><button type="button" class="back">← Regresar</button> <a href="#inicio">Inicio</a> › <span id="m3cr"><b>Modelos 3D</b></span></nav>
   <h2>Modelos 3D</h2>
-  <p>Arrastra para girar, pellizca o usa los botones + y − para acercar, y toca cualquier parte para saber qué es.</p>
-  <div id="m3"></div>
-  <p style="color:var(--mut);font-size:15px;margin-top:22px"><b>Créditos.</b> Modelos anatómicos: BodyParts3D, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>; se simplificaron y colorearon para esta página, y se comparten con la misma licencia. Las partes que el modelo no trae (médula y nervios, músculos de la cara y de la masticación, dorsal ancho, recto del abdomen, abdomen profundo, tiroides, paratiroides, oído medio e interno, mama, sistema linfático, conducto deferente y órganos reproductores femeninos) las dibujé sobre él: su forma es aproximada. Células, virus y ADN: esquemas propios de Galenario, no están a escala. La textura y los colores buscan parecerse a los reales, pero son ilustrativos.</p>
+  <div id="m3caja"><div id="m3menu"></div>
+  <div id="m3" hidden></div></div>
+  <div id="m3mas"></div>
+  <p style="color:var(--mut);font-size:15px;margin-top:22px"><b>Créditos.</b> Modelos anatómicos: BodyParts3D, © The Database Center for Life Science, con licencia <a href="https://creativecommons.org/licenses/by-sa/2.1/jp/deed.en" target="_blank" rel="noopener">CC Attribution-Share Alike 2.1 Japan</a>; se simplificaron y colorearon para esta página, y se comparten con la misma licencia. Las partes que el modelo no trae (médula y nervios, músculos de la cara y de la masticación, dorsal ancho, recto del abdomen, abdomen profundo, tiroides, paratiroides, oído medio e interno, mama, sistema linfático, conducto deferente y órganos reproductores femeninos) las dibujé sobre él: su forma es aproximada. Células, virus, ADN y las capas de la piel: esquemas propios de Galenario, no están a escala. La textura y los colores buscan parecerse a los reales, pero son ilustrativos.</p>
  </div>
 </section>
 
@@ -598,7 +602,36 @@ function abrir(x){if(x.full){showTopic(x);dispatchEvent(new Event('gx:tema'));re
  cargar('datos/t/'+x.id+'.js').then(()=>{if(esTema(x))abrir(x)},()=>{if(esTema(x))falla($('tema-body'),()=>abrir(x))})}
 function fuentes(id){const el=$('srcs'),ir=()=>{const e=id&&document.getElementById(id);if(e)e.scrollIntoView()};if(el.dataset.ok){ir();return}
  el.innerHTML='<p role="status">Cargando fuentes…</p>';cargar('datos/fuentes.js').then(()=>{el.dataset.ok=1;el.innerHTML=window.GXF.map((f,i)=>`<div id="src-${f[0]}"><b>[${i+1}] <a href="${f[2]}">${f[1]}</a></b><small>${f[3]}</small></div>`).join('');ir()},()=>falla(el,()=>fuentes(id)))}
-function modelos(){const el=$('m3');if(el.dataset.ok)return;el.dataset.ok=1;el.innerHTML='<p role="status">Cargando modelos…</p>';GXD.M3.reduce((p,f)=>p.then(()=>cargar(f)),Promise.resolve()).catch(()=>{falla(el,()=>{delete el.dataset.ok;modelos()})})}
+/* Modelos 3D: cuerpo completo y lista de sistemas → sistema completo y sus órganos → modelo. Nada de esto se descarga hasta entrar a la pestaña, y cada modelo baja solo al abrirlo. */
+const M3TIPO=[['sistemas','Sistema completo'],['huesos','Huesos'],['musculos','Músculos'],['organos','Órganos'],['celulas','Células y moléculas']],M3CEL='Células y moléculas';
+let m3en=['sistemas',''];
+function modelos(h){
+ const p=h.split('/').slice(1),me=$('m3menu'),vi=$('m3'),mas=$('m3mas'),cr=$('m3cr'),caja=$('m3caja');vi.hidden=true;mas.innerHTML='';window.M3W=null;caja.className='';
+ const miga=L=>cr.innerHTML=[['modelos','Modelos 3D'],...L].map((x,i,a)=>i===a.length-1?`<b>${x[1]}</b>`:`<a href="#${x[0]}">${x[1]}</a>`).join(' › ');
+ const aqui=()=>decodeURIComponent(location.hash.slice(1))===h;
+ if(!window.GX3D){miga([]);me.innerHTML='<p role="status">Cargando…</p>';cargar(GXD.M3N).then(()=>{if(aqui())modelos(h)},()=>{if(aqui())falla(me,()=>modelos(h))});return}
+ const{G,M}=GX3D;
+ const ver=(id,modo)=>{window.M3W=id;window.M3V=modo;caja.className=modo;vi.hidden=false;if(vi.dataset.ok)return;vi.dataset.ok=1;vi.innerHTML='<p role="status">Cargando el visor 3D…</p>';
+  GXD.M3.reduce((q,f)=>q.then(()=>cargar(f)),Promise.resolve()).catch(()=>{falla(vi,()=>{delete vi.dataset.ok;modelos(decodeURIComponent(location.hash.slice(1)))})})};
+ const bot=(u,t)=>`<a href="#modelos/${u}">${t}</a>`;
+ const porTipo=(L,n)=>{const K=M3TIPO.map(k=>[k[1],L.filter(i=>M[i][2]===k[0])]).filter(k=>k[1].length);return K.map(k=>(K.length>1||n?`<h4 class="m3s">${k[0]}</h4>`:'')+`<div class="m3b">${k[1].map(i=>bot(i,M[i][0])).join('')}</div>`).join('')};
+ const portada=()=>{miga([]);me.innerHTML=`<h3 class="m3h">Elige un sistema</h3><div class="m3b dos">${Object.keys(G.sistemas).filter(x=>x!==M3CEL).map(x=>bot('sistemas/'+slug(x),x.replace(/^Sistema (.)/,(m,a)=>a.toUpperCase()))).join('')}</div><h4 class="m3s">También puedes explorar</h4><div class="m3b dos">${bot('regiones','Regiones del cuerpo')}${bot('sistemas/'+slug(M3CEL),M3CEL)}</div>`;ver('cuerpo','par')};
+ if(!p[0]||p[0]==='sistemas'&&!p[1])return portada();
+ const s=(p[0]==='sistemas'||p[0]==='regiones')&&p[0],raiz=a=>a==='regiones'?[['modelos/regiones','Regiones del cuerpo']]:[];
+ if(s){const g=Object.keys(G[s]).find(x=>slug(x)===p[1]);
+  if(!g){if(s==='sistemas')return portada();miga([['','Regiones del cuerpo']]);me.innerHTML=`<h3 class="m3h">Elige una región</h3><div class="m3b dos">${Object.keys(G.regiones).map(x=>bot('regiones/'+slug(x),x)).join('')}</div>`;return}
+  m3en=[s,g];miga([...raiz(s),['',g]]);const L=G[s][g],todo=M[L[0]][2]==='sistemas'?L[0]:null,R=L.filter(i=>i!==todo);
+  me.innerHTML=`<h3 class="m3h">${g}</h3>`+(todo?`<p class="m3p0">${M[todo][1]}</p><div class="m3b"><a class="oro" href="#modelos/${todo}">Ver sus partes una por una</a></div>`:'<p class="m3p0">Elige qué quieres ver en 3D.</p>')+(R.length?porTipo(R,todo):'');
+  if(todo)ver(todo,'par');return}
+ const id=p[0];if(!M[id])return portada();
+ if(id==='cuerpo'){miga([['',M[id][0]]]);me.innerHTML='';return ver(id,'uno')}
+ /* sección desde la que se llegó; con un enlace directo, la primera que tenga el modelo */
+ const tiene=(a,g)=>(G[a][g]||[]).includes(id);let[a,g]=m3en;
+ if(!tiene(a,g)){a='sistemas';g=Object.keys(G[a]).find(x=>tiene(a,x));if(!g){a='regiones';g=Object.keys(G[a]).find(x=>tiene(a,x))}m3en=[a,g]}
+ miga([...raiz(a),[`modelos/${a}/${slug(g)}`,g],['',M[id][0]]]);
+ me.innerHTML='<p class="m3p0">Arrastra para girar, pellizca o usa los botones + y − para acercar, y toca cualquier parte para saber qué es.</p>';
+ const otros=G[a][g].filter(i=>i!==id);if(otros.length)mas.innerHTML=`<h3 class="m3h">Más de ${g}</h3>`+porTipo(otros,0);
+ ver(id,'uno')}
 function showTopic(x){
  const m=mat(x),L=T.filter(t=>mat(t)===m),ex=x.ex||[];
  $('tema-head').innerHTML=`<nav class="crumbs"><a href="#inicio">Inicio</a> › <a href="#${m}">${LAB[m]}</a> › <b>${x.t}</b></nav><p class="sys">${x.sys}</p><h2>${x.t}</h2><p class="lead">${x.sum}</p>`;
@@ -645,7 +678,7 @@ function route(){
  else if(h.startsWith('modelos/'))v='modelos';
  else if(h.startsWith('src-')){v='fuentes';fuentes(h);}
  else if(h==='materias'){tgt=$('materias');}
- if(h==='fuentes')fuentes();if(v==='modelos')modelos();
+ if(h==='fuentes')fuentes();if(v==='modelos')modelos(h);
  const same=v===curV;curV=v;
  document.querySelectorAll('[data-view]').forEach(e=>e.classList.toggle('on',e.dataset.view===v));
  if(!col&&MATS.includes(v))col=v;document.body.dataset.v=col||v;document.body.classList.toggle('sub-on',!!col);

@@ -1,0 +1,25 @@
+{
+ "sistemas": {
+  "Sistema tegumentario": ["tegumentario", "piel-capas"],
+  "Sistema óseo": ["esqueleto", "craneo", "columna", "torax", "brazo", "mano", "pierna", "pie"],
+  "Sistema muscular": ["muscular", "mus-cabeza", "mus-tronco", "mus-espalda", "mus-brazo", "mus-antebrazo", "mus-muslo", "mus-pierna", "mus-piso", "sarcomero"],
+  "Sistema nervioso": ["nervioso", "cerebro", "neurona"],
+  "Órganos de los sentidos": ["ojo", "oido", "piel-capas"],
+  "Sistema cardiovascular": ["circulatorio", "corazon", "celulas-sangre"],
+  "Sistema linfático": ["linfatico"],
+  "Sistema respiratorio": ["respiratorio", "pulmones", "laringe"],
+  "Sistema digestivo": ["digestivo", "estomago", "higado", "intestinos", "enterocito"],
+  "Sistema urinario": ["urinario", "rinon"],
+  "Sistema endocrino": ["endocrino"],
+  "Sistema reproductor": ["rep-femenino", "rep-masculino", "mama", "espermatozoide"],
+  "Células y moléculas": ["celula-animal", "neurona", "celulas-sangre", "enterocito", "sarcomero", "espermatozoide", "bacteria", "coronavirus", "adn"]
+ },
+ "regiones": {
+  "Cabeza y cuello": ["craneo", "mus-cabeza", "cerebro", "ojo", "oido", "laringe"],
+  "Tórax": ["torax", "mus-tronco", "corazon", "pulmones", "mama"],
+  "Abdomen y pelvis": ["mus-tronco", "mus-piso", "estomago", "higado", "intestinos", "rinon", "rep-femenino", "rep-masculino"],
+  "Dorso": ["columna", "mus-espalda"],
+  "Extremidad superior": ["brazo", "mano", "mus-brazo", "mus-antebrazo"],
+  "Extremidad inferior": ["pierna", "pie", "mus-muslo", "mus-pierna"]
+ }
+}

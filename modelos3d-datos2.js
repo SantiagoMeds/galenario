@@ -304,4 +304,10 @@ Object.assign(window.M3I,{"escafoides":["Escafoides","#e2c48d","Hueso de la fila
 "g_ingui":["Ganglios inguinales","#4fb3bf","Reciben la linfa de la pierna, la pared baja del abdomen y los genitales externos.",{"g":"Ganglios linfáticos","m":"o","pk":"linfatico","dib":1,"mir":1}],
 "g_perif":["Ganglios poplíteos y del codo","#8fd3c8","Filtran la linfa del pie y la pierna, y de la mano y el antebrazo.",{"g":"Ganglios linfáticos","m":"o","pk":"linfatico","dib":1,"mir":1}],
 "ducto_tor":["Conducto torácico","#f2e08a","El vaso linfático más grande. Vacía la linfa de casi todo el cuerpo en las venas del lado izquierdo del cuello.",{"g":"Vasos linfáticos","m":"o","pk":"linfatico","dib":1}],
-"vasos_linf":["Vasos linfáticos","#b9e4c9","Recogen el líquido que sale de los capilares y lo regresan a la sangre.",{"g":"Vasos linfáticos","m":"o","pk":"linfatico","dib":1,"mir":1}]});
+"vasos_linf":["Vasos linfáticos","#b9e4c9","Recogen el líquido que sale de los capilares y lo regresan a la sangre.",{"g":"Vasos linfáticos","m":"o","pk":"linfatico","dib":1,"mir":1}],
+"piel_c":["Piel","#d9a282","El órgano más grande del cuerpo. Protege de golpes, microbios y rayos solares, evita que pierdas agua, regula la temperatura y siente el tacto, el dolor, el frío y el calor.",{"g":"Sistema tegumentario","m":"p","pk":"piel","dib":1}],
+"cabello":["Cabello","#3a2a20","Pelo de la cabeza. Está hecho de queratina y nace de los folículos pilosos. Protege del sol y del frío.",{"g":"Sistema tegumentario","m":"h","pk":"piel","dib":1}],
+"cejas":["Cejas","#35261d","Evitan que el sudor caiga en los ojos y ayudan a expresar emociones.",{"g":"Sistema tegumentario","m":"h","pk":"piel","dib":1}],
+"grasa":["Tejido graso (hipodermis)","#efc765","Está debajo de la piel. Guarda energía, amortigua los golpes y conserva el calor. Su grosor cambia según la zona y la persona; aquí se muestra solo su superficie.",{"g":"Sistema tegumentario","m":"f","pk":"grasa","dib":1}],
+"ojos_s":["Ojos","#f1ece4","No son parte de la piel: se muestran para completar la cara.",{"g":"Sistema tegumentario","m":"e","pk":"piel","dib":1}],
+"iris_s":["Iris","#5a3a22","La parte de color del ojo. Se muestra para completar la cara.",{"g":"Sistema tegumentario","m":"h","pk":"piel","dib":1}]});
