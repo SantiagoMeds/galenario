@@ -58,7 +58,7 @@ const css=MATS.filter(m=>!['anatomia','fisiologia','bioquimica','embriologia'].i
 .rpbtns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .rpq{max-width:820px}.rpq .qtxt{font:600 clamp(19px,2.4vw,23px)/1.3 Fraunces,Georgia,serif;margin:6px 0 12px}
 .opt{display:block;width:100%;font:inherit;text-align:left;min-height:48px;border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:8px 0;background:var(--card);color:var(--ink);cursor:pointer}
-.opt.ok{border-color:var(--acc);background:#14b8a62b}.opt.no{border-color:#e05656;background:#e0565622}.opt[disabled]{cursor:default}
+.opt.ok{border-color:var(--ok);background:#2e9d572b}.opt.no{border-color:#e05656;background:#e0565622}.opt[disabled]{cursor:default}
 .rpexp{color:var(--mut);margin:8px 0 0}.rpprog{font-weight:700;color:var(--mc)}
 .rpend{font:700 30px Fraunces,Georgia,serif;color:var(--mc);margin:8px 0}`;
 document.head.insertAdjacentHTML('beforeend',`<style>${css}</style>`);

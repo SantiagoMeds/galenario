@@ -31,7 +31,7 @@ function hero(T,G){
   const [box,band]=g.querySelectorAll('rect'),tx=g.querySelector('text');
   const y=+box.getAttribute('y'),h=+box.getAttribute('height'),bh=+band.getAttribute('height');
   const cy=y+bh+(h-bh)/2,L=label(t),x=tx.getAttribute('x');
-  band.setAttribute('fill',(G.COL||{})[mat(t)]||'#14b8a6');
+  band.setAttribute('fill',(G.COL||{})[mat(t)]||'#d4a02a');
   tx.textContent='';tx.setAttribute('font-size',L.length>1?'13.5':'15');
   L.forEach((s,k)=>{const sp=document.createElementNS(NS,'tspan');sp.setAttribute('x',x);sp.setAttribute('y',L.length>1?(cy-2+k*16).toFixed(1):(cy+5).toFixed(1));sp.textContent=s;tx.appendChild(sp)});
   const a=document.createElementNS(NS,'a');a.setAttribute('href','#'+t.id);a.setAttribute('class','hcard');
@@ -51,7 +51,7 @@ function glosarioVer(G,gl){
  const items=window.GXL.map(([term,def,m,id])=>({term,def,m,t:id?{id}:null}));
  const mats=(G.MATS||[]).filter(m=>items.some(i=>i.m===m));
  if(items.some(i=>i.m==='general'))mats.push('general');
- const lab=m=>m==='general'?'General':(G.LAB||{})[m]||m,col=m=>m==='general'?'#546e7a':(G.COL||{})[m]||'#0b3f73';
+ const lab=m=>m==='general'?'General':(G.LAB||{})[m]||m,col=m=>m==='general'?'#546e7a':(G.COL||{})[m]||'#071530';
  const bar=document.createElement('div');bar.className='glbar';
  bar.innerHTML=`<p class="glcount"></p><div class="glchips" role="group" aria-label="Filtrar el glosario por materia"><button type="button" data-m="" aria-pressed="true">Todo <span>${items.length}</span></button>${mats.map(m=>`<button type="button" data-m="${m}" aria-pressed="false" style="--gc:${col(m)}">${lab(m)} <span>${items.filter(i=>i.m===m).length}</span></button>`).join('')}</div><input type="search" class="glq" placeholder="Busca un término…" aria-label="Buscar en el glosario">`;
  gl.before(bar);
@@ -154,7 +154,7 @@ function novedades(T,byId){
  const days=[];F.forEach(x=>{const k=key(x.d);let g=days.find(y=>y.k===k);if(!g){if(days.length>=3)return;days.push(g={k,d:x.d,L:[]})}g.L.push(x)});
  const NT=T.slice(-32).reverse();
  const go=k=>k?` <a href="#${k}">Leer el tema en Galenario →</a>`:'';
- const card=t=>`<a class="ntema" href="#${t.id}" style="--gc:${(G.COL||{})[mat(t)]||'#0b3f73'}"><small>${esc((G.LAB||{})[mat(t)]||'')}</small><b>${esc(t.t)}</b></a>`;
+ const card=t=>`<a class="ntema" href="#${t.id}" style="--gc:${(G.COL||{})[mat(t)]||'#071530'}"><small>${esc((G.LAB||{})[mat(t)]||'')}</small><b>${esc(t.t)}</b></a>`;
  const secs=[];
  if(N.length)secs.push(['ignuevos','🆕 Nuevos videos',`<p class="igsub">Lo último que salió en @SantiagoMed__.</p><div class="igvids">${N.slice(0,3).map(x=>`<div>${frame(x.v.u,x.v.t)}<p><b>${esc(x.v.t)}</b><small class="igd">${short(x.d)}</small>${go(x.k)}</p></div>`).join('')}</div>${N.length>3?`<div class="iglist">${N.slice(3).map(x=>`<div><small class="igd">${short(x.d)}</small><b>${esc(x.v.t)}</b><span><a href="${esc(x.v.u)}" target="_blank" rel="noopener">Ver video →</a>${x.k?`<a href="#${x.k}">Leer el tema →</a>`:''}</span></div>`).join('')}</div>`:''}`]);
  if(days.length)secs.push(['igfuturos','📅 Próximos videos',`<p class="igsub">Lo que viene en los siguientes días. Hora del centro de México; las fechas pueden cambiar.</p><div class="igcal">${days.map(g=>`<div><h4>${day(g.d)}</h4>${g.L.map(x=>`<p><i>${hour(x.d)}</i><span><b>${esc(x.t)}</b>${x.k?`<a href="#${x.k}">Leer el tema →</a>`:''}</span></p>`).join('')}</div>`).join('')}</div>`]);
@@ -171,18 +171,18 @@ function css(){
 .arthint{text-align:center;font-size:14px;opacity:.8;margin:6px 0 0}
 .glbar{display:grid;gap:12px;margin:12px 0 4px}.glcount{margin:0;color:var(--mut)}
 .glchips{display:flex;flex-wrap:wrap;gap:8px}
-.glchips button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--gc,#0b3f73);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
+.glchips button{min-height:40px;padding:0 14px;border-radius:99px;border:2px solid var(--gc,#071530);background:var(--card);color:var(--ink);font-weight:700;cursor:pointer}
 .glchips button span{opacity:.7;font-weight:600}
-.glchips button[aria-pressed=true]{background:var(--gc,#0b3f73);color:#fff}
+.glchips button[aria-pressed=true]{background:var(--gc,#071530);color:#fff}
 .glq{max-width:420px;min-height:44px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink)}
 .gl div{border-left:4px solid var(--gc,transparent);padding-left:12px!important}
 .gltag{font-size:12px;font-weight:700;color:#fff;background:var(--gc);border-radius:99px;padding:1px 8px;vertical-align:middle;white-space:nowrap}
 .glgo{font-weight:700;white-space:nowrap}
-.progcard{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:16px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,#0b3f73,#1d5f96);color:#fff!important;text-decoration:none}
+.progcard{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;margin-top:16px;padding:16px 20px;border-radius:14px;background:linear-gradient(120deg,#040c1f,#12305f);color:#fff!important;text-decoration:none}
 .progcard span{font-weight:800}.progcard b{font-weight:600}.progcard i{font-style:normal;font-weight:800;margin-left:auto}
-.bestnote{background:light-dark(#fff8e1,#3a3014);border:1px solid #ffd166;border-radius:12px;padding:10px 14px;margin:10px 0}
+.bestnote{background:light-dark(#fff8e1,#3a3014);border:1px solid #f0c04a;border-radius:12px;padding:10px 14px;margin:10px 0}
 .ptiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:12px;margin:12px 0 8px}
-.ptiles div{background:linear-gradient(150deg,#0b3f73,#1d5f96);color:#fff;border-radius:16px;padding:16px}
+.ptiles div{background:linear-gradient(150deg,#040c1f,#12305f);color:#fff;border-radius:16px;padding:16px}
 .ptiles b{display:block;font:800 34px Fraunces,Georgia,serif}.ptiles small{font-size:18px;opacity:.75}.ptiles span{color:#d7e8f7}
 .pmats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
 .pmat{display:grid;gap:6px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gc);border-radius:14px;padding:14px 16px;color:var(--ink);text-decoration:none}
@@ -191,8 +191,8 @@ function css(){
 .plist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:8px}
 .plist a{display:flex;justify-content:space-between;gap:10px;padding:10px 14px;border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:10px;background:var(--card);color:var(--ink);text-decoration:none}
 .pnote{color:var(--mut);margin-top:20px}
-#tema .vid>b{color:light-dark(#0b3f73,#9ff0e5)}#tema .vid a{color:light-dark(#0b3f73,#9ff0e5)}
-.imges{position:relative;line-height:0}.imges img{display:block;width:100%}.imges svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.imges.orig svg{display:none}.imgbtn{position:relative;display:block;margin:8px 0 0 auto;line-height:1.2;font-size:12px;padding:5px 10px;border-radius:999px;border:0;background:rgba(11,63,115,.88);color:#fff;cursor:pointer}
+#tema .vid>b{color:light-dark(#071530,#f5d583)}#tema .vid a{color:light-dark(#071530,#f5d583)}
+.imges{position:relative;line-height:0}.imges img{display:block;width:100%}.imges svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.imges.orig svg{display:none}.imgbtn{position:relative;display:block;margin:8px 0 0 auto;line-height:1.2;font-size:12px;padding:5px 10px;border-radius:999px;border:0;background:rgba(7,21,48,.88);color:#fff;cursor:pointer}
 .igf{position:relative;max-width:360px;margin:12px auto 0;border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line)}
 .igf iframe{display:block;width:100%;height:640px;border:0}
 .igvids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin:12px 0 8px}
