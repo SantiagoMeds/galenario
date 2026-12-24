@@ -75,7 +75,10 @@ const V={
  rcp:v('RCP y desfibrilación: qué hace cada una','DhGrptINmI-'),
  bypass:v('Bypass gástrico en Y de Roux explicado','DhHb91Thwmp'),
  fiebre:v('¿La fiebre es tu enemiga o tu aliada?','DhRE0eoNx7Z'),
- defensas2:v('Defensas vs. virus (Ep. 2): macrófagos y células NK','DhRiyp1hSfl')
+ defensas2:v('Defensas vs. virus (Ep. 2): macrófagos y células NK','DhRiyp1hSfl'),
+ coagulacion:v('La cascada de coagulación explicada fácil','DhTIm7pO1Tr'),
+ puerco:v('¿Por qué da «mal del puerco» después de comer?','DhTrYhjMd3u'),
+ defensas3:v('Defensas vs. virus (Ep. 3): linfocitos T','DhUIijgTaV0')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -101,7 +104,15 @@ window.GXV={
  'anticuerpos-memoria':[V.covid3],
  'resfriado-comun':[V.frio],
  'inmunidad-innata':[V.defensas2,V.defensas1,V.inmune],
- 'linfocitos-t':[V.inmune],
+ 'linfocitos-t':[V.defensas3,V.inmune],
+ 'hemostasia':[V.coagulacion],
+ 'sueno-vigilia':[V.puerco],
+ 'hormonas-digestivas':[V.puerco],
+ 'triptofano-serotonina':[V.puerco],
+ 'vitaminas-liposolubles':[V.coagulacion],
+ 'gluconeogenesis':[V.metab5],
+ 'infarto-miocardio':[V.cateter],
+ 'laringe':[V.heimlich],
  'hernia-discal':[V.hernia],
  'columna-vertebral':[V.escoliosis],
  'grupos-sanguineos':[V.sangre],
@@ -159,7 +170,7 @@ window.GXV_FUT=[
  ["2026-12-23T16:00","¿Por qué da 'mal del puerco' tras comer?"],
  ["2026-12-23T20:30","Defensas vs. virus (Ep. 3): Linfocitos T","linfocitos-t"],
  ["2026-12-24T11:00","¿Qué hace realmente tu hígado?","funcion-hepatica"],
- ["2026-12-24T16:00","¿Comer pavo da sueño por el triptófano?"],
+ ["2026-12-24T16:00","¿Comer pavo da sueño por el triptófano?","triptofano-serotonina"],
  ["2026-12-24T20:30","Defensas vs. virus (Ep. 4): Anticuerpos y memoria","anticuerpos-memoria"],
  ["2026-12-25T11:00","Insulina vs. Glucagón en 60 segundos","pancreas-endocrino"],
  ["2026-12-25T16:00","¿Por qué se inflama el abdomen tras cenar?"],
@@ -174,7 +185,7 @@ window.GXV_FUT=[
  ["2026-12-28T16:00","¿Por qué los antibióticos no curan la gripa?"],
  ["2026-12-28T20:30","Viaje de la comida (Ep. 4): Hígado y reserva","funcion-hepatica"],
  ["2026-12-29T11:00","Cómo filtran la sangre tus riñones (nefrona)","nefrona"],
- ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?"],
+ ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?","diafragma"],
  ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro"],
  ["2026-12-30T11:00","¿Qué son los electrolitos realmente?"],
  ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
@@ -196,10 +207,10 @@ window.GXV_FUT=[
  ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
  ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?"],
  ["2027-01-05T16:00","¿Por qué te dan calambres en la pierna?"],
- ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul"],
+ ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul","sueno-vigilia"],
  ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar"],
  ["2027-01-06T16:00","¿El azúcar vuelve hiperactivos a los niños?"],
- ["2027-01-06T20:30","Mientras duermes (Ep. 2): Sueño REM vs. profundo"],
+ ["2027-01-06T20:30","Mientras duermes (Ep. 2): Sueño REM vs. profundo","sueno-vigilia"],
  ["2027-01-07T11:00","Cómo funciona la cafeína (adenosina)"],
  ["2027-01-07T16:00","¿Por qué el café a veces te da más sueño?"],
  ["2027-01-07T20:30","Mientras duermes (Ep. 3): Limpieza cerebral nocturna"],
@@ -220,7 +231,7 @@ window.GXV_FUT=[
  ["2027-01-12T20:30","El corazón por dentro (Ep. 4): Presión arterial"],
  ["2027-01-13T11:00","Qué es la anemia (más allá del hierro)","anemias"],
  ["2027-01-13T16:00","¿Por qué tienes siempre manos y pies fríos?"],
- ["2027-01-13T20:30","El corazón por dentro (Ep. 5): Qué pasa en un infarto","arterias-coronarias"],
+ ["2027-01-13T20:30","El corazón por dentro (Ep. 5): Qué pasa en un infarto","infarto-miocardio"],
  ["2027-01-14T11:00","El nervio vago: la autopista de tu cuerpo"],
  ["2027-01-14T16:00","¿Por qué te da piel de gallina?"],
  ["2027-01-14T20:30","Tu cerebro (Ep. 1): Neuronas y sinapsis","sinapsis"],
@@ -235,13 +246,9 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'linfocitos-t':'23 de diciembre',
- 'hemostasia':'23 de diciembre',
  'boca-esofago':'25 de diciembre',
  'barrera-mucosa-gastrica':'26 de diciembre',
  'digestion-gastrica':'26 de diciembre',
- 'trombosis-venosa-profunda':'23 de diciembre',
- 'organos-linfoides':'23 de diciembre',
  'funcion-hepatica':'24 de diciembre',
  'metabolismo-bilirrubina':'24 de diciembre',
  'anticuerpos-memoria':'24 de diciembre',
@@ -251,6 +258,8 @@ window.GXV_PROX={
  'absorcion-intestinal':'27 de diciembre',
  'estructura-bacteriana':'28 de diciembre',
  'virus-replicacion':'28 de diciembre',
- 'nefrona':'29 de diciembre'
+ 'nefrona':'29 de diciembre',
+ 'diafragma':'29 de diciembre',
+ 'triptofano-serotonina':'24 de diciembre'
 };
 })();
