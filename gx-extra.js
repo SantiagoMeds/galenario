@@ -211,6 +211,19 @@ function css(){
 .ntemas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .ntema{display:grid;gap:4px;align-content:start;background:var(--card);border:1px solid var(--line);border-left:5px solid var(--gc);border-radius:12px;padding:12px 14px;color:var(--ink);text-decoration:none}.ntema:hover{border-color:var(--gc)}
 .ntema small{justify-self:start;background:var(--gc);color:#fff;border-radius:99px;padding:1px 9px;font-size:12px;font-weight:700}
+#calendario[hidden]{display:none!important}
+.calsub{color:var(--mut);margin:0;max-width:40em}
+.calbox{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:28px;margin-top:20px;align-items:start}
+.calmes{background:linear-gradient(150deg,#040c1f,#12305f);color:#fff;border-radius:18px;padding:18px}
+.calnav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px}.calnav h3{margin:0;font-size:20px;color:#f5d583}
+.calnav button{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff40;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}.calnav button:disabled{opacity:.3;cursor:default}
+.calsem,.calg{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}.calsem{margin-bottom:4px}.calsem i{font-style:normal;font-weight:700;font-size:14px;color:#8fd0f8}
+.calg>*{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:48px;padding:0;border-radius:10px;border:2px solid transparent;font:inherit;line-height:1.15;color:#fff}
+.calg b{font-weight:600;font-size:16px}.calg span b{opacity:.6}.calg small{font-size:12px;font-weight:800}
+.calg button{background:#d4a02a33;color:#f5d583;cursor:pointer}.calg button:hover{background:#d4a02a66}.calg button[aria-pressed=true]{background:#d4a02a;color:#071530}
+.calg .hoy{border-color:#8fd0f8}.calmes button:focus-visible{outline:3px solid #f5d583;outline-offset:2px}
+.caldia h3{margin:0}.caldia>p{margin:2px 0 12px;color:var(--mut);font-weight:700}
+@media(max-width:860px){.calbox{grid-template-columns:minmax(0,1fr);gap:20px}}
 .nmas{margin-top:12px}.nmas summary{cursor:pointer;font-weight:800;min-height:44px;display:flex;align-items:center}
 .preset{min-height:44px;padding:0 18px;border-radius:99px;border:2px solid #c0392b;background:transparent;color:light-dark(#c0392b,#ff9a8f);font-weight:700;cursor:pointer}`;
  document.head.appendChild(st);
@@ -238,5 +251,28 @@ function imgES(){
 /* Dato Médico del día: sale de fuente/dato-dia.json; lo cambia la tanda nocturna. */
 function dato(T){const a=document.getElementById('dato'),d=(window.GXD||{}).D,t=d&&T.find(x=>x.id===d.id);if(!a||!t)return;
  a.href='#'+t.id;a.innerHTML=`<b>Dato Médico del día</b><span>${esc(d.d)}</span><i>Abrir el tema: ${esc(t.t)} →</i>`;a.hidden=false}
-window.GXE=function(c){const G=window.GX||{};css();try{dato(c.T)}catch(e){console.error(e)}try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
+
+/* Calendario de la portada: temas agregados cada día (GXD.N, sale de fuente/fechas.json; lo arma construir.js). */
+function calendario(G){
+ const N=(window.GXD||{}).N||{},X=(window.GXD||{}).T||[],box=document.getElementById('calendario'),dias=Object.keys(N).sort();
+ if(!box||!dias.length)return;
+ const f=(k,o)=>new Intl.DateTimeFormat('es-MX',{timeZone:'UTC',...o}).format(new Date(k+'T12:00:00Z')),may=s=>s[0].toUpperCase()+s.slice(1);
+ const hoy=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Mexico_City',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
+ const M=box.querySelector('#calmes'),L=box.querySelector('#caldia'),m0=dias[0].slice(0,7),ult=dias[dias.length-1],m1=[ult,hoy].sort()[1].slice(0,7);
+ let sel=ult,mes=ult.slice(0,7);
+ const cuantos=n=>n===1?'1 tema nuevo':n+' temas nuevos';
+ const mover=d=>{const [a,m]=mes.split('-').map(Number);return new Date(Date.UTC(a,m-1+d,1)).toISOString().slice(0,7)};
+ const verMes=()=>{const [a,m]=mes.split('-').map(Number),n=new Date(Date.UTC(a,m,0)).getUTCDate(),ini=(new Date(Date.UTC(a,m-1,1)).getUTCDay()+6)%7;let h='';
+  for(let i=1;i<=n;i++){const k=mes+'-'+String(i).padStart(2,'0'),c=(N[k]||[]).length,st=i===1?` style="grid-column-start:${ini+1}"`:'',cl=k===hoy?' class="hoy"':'';
+   h+=c?`<button type="button" data-d="${k}"${cl}${st} aria-pressed="${k===sel}" aria-label="${f(k,{day:'numeric',month:'long'})}: ${cuantos(c)}"><b>${i}</b><small>+${c}</small></button>`:`<span${cl}${st}><b>${i}</b></span>`}
+  M.innerHTML=`<div class="calnav"><button type="button" data-m="-1" aria-label="Mes anterior"${mes<=m0?' disabled':''}>‹</button><h3>${may(f(mes+'-01',{month:'long',year:'numeric'}))}</h3><button type="button" data-m="1" aria-label="Mes siguiente"${mes>=m1?' disabled':''}>›</button></div><div class="calsem" aria-hidden="true">${['L','M','M','J','V','S','D'].map(d=>`<i>${d}</i>`).join('')}</div><div class="calg">${h}</div>`};
+ const card=t=>`<a class="ntema" href="#${t.id}" style="--gc:${(G.COL||{})[mat(t)]||'#071530'}"><small>${esc((G.LAB||{})[mat(t)]||'')}</small><b>${esc(t.t)}</b></a>`;
+ const verDia=()=>{const T=N[sel].map(i=>X[i]).filter(Boolean),A=T.slice(0,8),B=T.slice(8);
+  L.innerHTML=`<h3>${sel===hoy?'Hoy, ':''}${sel===hoy?f(sel,{day:'numeric',month:'long'}):may(f(sel,{weekday:'long',day:'numeric',month:'long'}))}</h3><p>${cuantos(T.length)}</p><div class="ntemas">${A.map(card).join('')}</div>${B.length?`<details class="nmas"><summary>${B.length===1?'Ver 1 tema más':`Ver ${B.length} temas más`}</summary><div class="ntemas">${B.map(card).join('')}</div></details>`:''}`};
+ M.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.m){const d=b.dataset.m;mes=mover(+d);verMes();const q=M.querySelector(`[data-m="${d}"]`);(q.disabled?M.querySelector('[data-m]:not(:disabled)'):q)?.focus()}
+  else{sel=b.dataset.d;M.querySelectorAll('[data-d]').forEach(x=>x.setAttribute('aria-pressed',x===b));verDia()}});
+ verMes();verDia();box.hidden=false;
+}
+window.GXE=function(c){const G=window.GX||{};css();try{calendario(G)}catch(e){console.error(e)}try{dato(c.T)}catch(e){console.error(e)}try{hero(c.T,G)}catch(e){console.error(e)}try{glosario(c.T,G)}catch(e){console.error(e)}try{progreso(c.T,G)}catch(e){console.error(e)}try{videos(c.T)}catch(e){console.error(e)}try{imgES()}catch(e){console.error(e)}};
 })();

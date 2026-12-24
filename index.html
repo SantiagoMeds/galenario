@@ -214,6 +214,14 @@ header .brand,footer .brand{color:#fff}[data-view=home]:not(#inicio) h2::after{c
  </div>
 </section>
 
+<section data-view="home" id="calendario" class="band" aria-labelledby="calt" hidden style="padding-bottom:0">
+ <div class="wrap">
+  <h2 id="calt">Cada día, nuevos temas</h2>
+  <p class="calsub">La biblioteca crece todos los días. Toca una fecha para ver qué temas se agregaron.</p>
+  <div class="calbox"><div class="calmes" id="calmes"></div><div class="caldia" id="caldia" aria-live="polite"></div></div>
+ </div>
+</section>
+
 <style>
 .subjects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px;margin-top:20px}
 .subj{border:1px solid var(--line);border-radius:14px;padding:18px;background:var(--card);display:flex;flex-direction:column;gap:6px}
@@ -347,7 +355,7 @@ header .brand,footer .brand{color:#fff}[data-view=home]:not(#inicio) h2::after{c
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}.btns{flex-direction:row;flex-wrap:wrap}}
 </style>
-<script src="datos/indice.js?v=dec0cf59"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=6e5e76e0"></script><script src="videos.js?v=3c7c1ab1"></script><section data-view="tema" id="tema" class="band mat">
+<script src="datos/indice.js?v=6aefef9a"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=fbd5d7b8"></script><script src="videos.js?v=3c7c1ab1"></script><section data-view="tema" id="tema" class="band mat">
  <div class="wrap">
   <div class="mhead" id="tema-head"></div>
   <div id="tema-body"></div>
