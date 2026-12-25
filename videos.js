@@ -78,7 +78,10 @@ const V={
  defensas2:v('Defensas vs. virus (Ep. 2): macrófagos y células NK','DhRiyp1hSfl'),
  coagulacion:v('La cascada de coagulación explicada fácil','DhTIm7pO1Tr'),
  puerco:v('¿Por qué da «mal del puerco» después de comer?','DhTrYhjMd3u'),
- defensas3:v('Defensas vs. virus (Ep. 3): linfocitos T','DhUIijgTaV0')
+ defensas3:v('Defensas vs. virus (Ep. 3): linfocitos T','DhUIijgTaV0'),
+ higado:v('¿Qué hace realmente tu hígado?','DhVtMgRh97-'),
+ pavo:v('¿Comer pavo da sueño por el triptófano?','DhWN6I_NVt7'),
+ defensas4:v('Defensas vs. virus (Ep. 4): anticuerpos y memoria','DhWvwDdMBOA')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -87,7 +90,7 @@ window.GXV={
  'pancreas-endocrino':[V.insulina,V.pancreas,V.metab5],
  'antidiabeticos':[V.insulina],
  'diabetes-mellitus':[V.metab8,V.insulina,V.bypass],
- 'funcion-hepatica':[V.metab5,V.metab7,V.metab6],
+ 'funcion-hepatica':[V.higado,V.metab5,V.metab7,V.metab6],
  'homeostasis':[V.metab2],
  'bomba-sodio-potasio':[V.bomba,V.bomba0],
  'potencial-de-accion':[V.potencial,V.bomba,V.impulsos],
@@ -101,14 +104,14 @@ window.GXV={
  'hormonas-tiroideas':[V.tiroides],
  'disfuncion-tiroidea':[V.tiroides],
  'covid-19':[V.covid1,V.covid2,V.covid3],
- 'anticuerpos-memoria':[V.covid3],
+ 'anticuerpos-memoria':[V.defensas4,V.covid3],
  'resfriado-comun':[V.frio],
  'inmunidad-innata':[V.defensas2,V.defensas1,V.inmune],
  'linfocitos-t':[V.defensas3,V.inmune],
  'hemostasia':[V.coagulacion],
- 'sueno-vigilia':[V.puerco],
+ 'sueno-vigilia':[V.puerco,V.pavo],
  'hormonas-digestivas':[V.puerco],
- 'triptofano-serotonina':[V.puerco],
+ 'triptofano-serotonina':[V.pavo,V.puerco],
  'vitaminas-liposolubles':[V.coagulacion],
  'gluconeogenesis':[V.metab5],
  'infarto-miocardio':[V.cateter],
@@ -159,7 +162,14 @@ window.GXV={
  'paracetamol':[V.paracetamol],
  'enfermedad-renal-cronica':[V.renal],
  'paro-cardiorrespiratorio':[V.rcp],
- 'reparacion-osea':[V.hueso]
+ 'reparacion-osea':[V.hueso],
+ 'histologia-higado':[V.higado],
+ 'higado-vias-biliares':[V.higado],
+ 'cuerpos-cetonicos':[V.metab5,V.metab6],
+ 'histologia-pancreas':[V.pancreas],
+ 'histologia-ovario':[V.emb1],
+ 'estomago-anatomia':[V.bypass],
+ 'cresta-neural':[V.emb7]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -179,17 +189,17 @@ window.GXV_FUT=[
  ["2026-12-26T16:00","¿Tomar agua fría con grasa 'tapa' venas?"],
  ["2026-12-26T20:30","Viaje de la comida (Ep. 2): Ácido en el estómago","digestion-gastrica"],
  ["2026-12-27T11:00","Microbiota intestinal explicada fácil","microbiota-intestinal"],
- ["2026-12-27T16:00","¿Por qué te ruge la panza cuando tienes hambre?"],
+ ["2026-12-27T16:00","¿Por qué te ruge la panza cuando tienes hambre?","motilidad-gastrointestinal"],
  ["2026-12-27T20:30","Viaje de la comida (Ep. 3): Intestino y absorción","absorcion-intestinal"],
- ["2026-12-28T11:00","Diferencia entre bacteria, virus y hongo"],
- ["2026-12-28T16:00","¿Por qué los antibióticos no curan la gripa?"],
+ ["2026-12-28T11:00","Diferencia entre bacteria, virus y hongo","estructura-hongos"],
+ ["2026-12-28T16:00","¿Por qué los antibióticos no curan la gripa?","resistencia-antibioticos"],
  ["2026-12-28T20:30","Viaje de la comida (Ep. 4): Hígado y reserva","funcion-hepatica"],
  ["2026-12-29T11:00","Cómo filtran la sangre tus riñones (nefrona)","nefrona"],
  ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?","diafragma"],
  ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro"],
  ["2026-12-30T11:00","¿Qué son los electrolitos realmente?"],
  ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
- ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído"],
+ ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído","metabolismo-etanol"],
  ["2026-12-31T11:00","Deshidratación a nivel celular"],
  ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
  ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
@@ -232,7 +242,7 @@ window.GXV_FUT=[
  ["2027-01-13T11:00","Qué es la anemia (más allá del hierro)","anemias"],
  ["2027-01-13T16:00","¿Por qué tienes siempre manos y pies fríos?"],
  ["2027-01-13T20:30","El corazón por dentro (Ep. 5): Qué pasa en un infarto","infarto-miocardio"],
- ["2027-01-14T11:00","El nervio vago: la autopista de tu cuerpo"],
+ ["2027-01-14T11:00","El nervio vago: la autopista de tu cuerpo","nervio-vago"],
  ["2027-01-14T16:00","¿Por qué te da piel de gallina?"],
  ["2027-01-14T20:30","Tu cerebro (Ep. 1): Neuronas y sinapsis","sinapsis"],
  ["2027-01-15T11:00","Qué es la serotonina (y por qué está en el intestino)"],
@@ -249,9 +259,7 @@ window.GXV_PROX={
  'boca-esofago':'25 de diciembre',
  'barrera-mucosa-gastrica':'26 de diciembre',
  'digestion-gastrica':'26 de diciembre',
- 'funcion-hepatica':'24 de diciembre',
- 'metabolismo-bilirrubina':'24 de diciembre',
- 'anticuerpos-memoria':'24 de diciembre',
+ 'funcion-hepatica':'28 de diciembre',
  'metabolismo-glucogeno':'25 de diciembre',
  'pancreas-endocrino':'25 de diciembre',
  'microbiota-intestinal':'27 de diciembre',
@@ -260,6 +268,9 @@ window.GXV_PROX={
  'virus-replicacion':'28 de diciembre',
  'nefrona':'29 de diciembre',
  'diafragma':'29 de diciembre',
- 'triptofano-serotonina':'24 de diciembre'
+ 'estomago-anatomia':'26 de diciembre',
+ 'motilidad-gastrointestinal':'27 de diciembre',
+ 'estructura-hongos':'28 de diciembre',
+ 'resistencia-antibioticos':'28 de diciembre'
 };
 })();

@@ -16,3 +16,5 @@ temas4-a.js
 temas4-b.js
 temas5-a.js
 temas5-b.js
+temas6-a.js
+temas6-b.js
