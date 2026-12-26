@@ -81,13 +81,16 @@ const V={
  defensas3:v('Defensas vs. virus (Ep. 3): linfocitos T','DhUIijgTaV0'),
  higado:v('¿Qué hace realmente tu hígado?','DhVtMgRh97-'),
  pavo:v('¿Comer pavo da sueño por el triptófano?','DhWN6I_NVt7'),
- defensas4:v('Defensas vs. virus (Ep. 4): anticuerpos y memoria','DhWvwDdMBOA')
+ defensas4:v('Defensas vs. virus (Ep. 4): anticuerpos y memoria','DhWvwDdMBOA'),
+ insgluc:v('Insulina vs. glucagón en 60 segundos','DhYRUwSJJzK'),
+ abdomen:v('¿Por qué se inflama el abdomen después de cenar?','DhZCRFovbAh'),
+ viaje1:v('Viaje de la comida (Ep. 1): boca y esófago','DhZTHrGNfU7')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
  'glucolisis':[V.glucolisis,V.metab1],
  'enzimas':[V.metab1],
- 'pancreas-endocrino':[V.insulina,V.pancreas,V.metab5],
+ 'pancreas-endocrino':[V.insgluc,V.insulina,V.pancreas,V.metab5],
  'antidiabeticos':[V.insulina],
  'diabetes-mellitus':[V.metab8,V.insulina,V.bypass],
  'funcion-hepatica':[V.higado,V.metab5,V.metab7,V.metab6],
@@ -144,7 +147,7 @@ window.GXV={
  'gastrulacion':[V.emb6],
  'circulacion-fetal':[V.corazonEmb],
  'desarrollo-digestivo':[V.emb10],
- 'metabolismo-glucogeno':[V.metab5,V.insulina],
+ 'metabolismo-glucogeno':[V.metab5,V.insulina,V.insgluc],
  'beta-oxidacion':[V.metab6],
  'vitaminas-hidrosolubles':[V.vitB],
  'histologia-respiratoria':[V.defensas1],
@@ -169,7 +172,15 @@ window.GXV={
  'histologia-pancreas':[V.pancreas],
  'histologia-ovario':[V.emb1],
  'estomago-anatomia':[V.bypass],
- 'cresta-neural':[V.emb7]
+ 'cresta-neural':[V.emb7],
+ 'boca-esofago':[V.viaje1],
+ 'glandulas-salivales':[V.viaje1],
+ 'esofago-anatomia':[V.viaje1],
+ 'sindrome-intestino-irritable':[V.abdomen],
+ 'intolerancia-lactosa':[V.abdomen],
+ 'transportadores-glucosa':[V.insgluc,V.insulina],
+ 'defectos-tubo-neural':[V.emb7],
+ 'trisomias-no-disyuncion':[V.mitosis]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -256,12 +267,9 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'boca-esofago':'25 de diciembre',
  'barrera-mucosa-gastrica':'26 de diciembre',
  'digestion-gastrica':'26 de diciembre',
  'funcion-hepatica':'28 de diciembre',
- 'metabolismo-glucogeno':'25 de diciembre',
- 'pancreas-endocrino':'25 de diciembre',
  'microbiota-intestinal':'27 de diciembre',
  'absorcion-intestinal':'27 de diciembre',
  'estructura-bacteriana':'28 de diciembre',
@@ -271,6 +279,7 @@ window.GXV_PROX={
  'estomago-anatomia':'26 de diciembre',
  'motilidad-gastrointestinal':'27 de diciembre',
  'estructura-hongos':'28 de diciembre',
- 'resistencia-antibioticos':'28 de diciembre'
+ 'resistencia-antibioticos':'28 de diciembre',
+ 'metabolismo-etanol':'30 de diciembre'
 };
 })();
