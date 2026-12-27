@@ -84,7 +84,10 @@ const V={
  defensas4:v('Defensas vs. virus (Ep. 4): anticuerpos y memoria','DhWvwDdMBOA'),
  insgluc:v('Insulina vs. glucagón en 60 segundos','DhYRUwSJJzK'),
  abdomen:v('¿Por qué se inflama el abdomen después de cenar?','DhZCRFovbAh'),
- viaje1:v('Viaje de la comida (Ep. 1): boca y esófago','DhZTHrGNfU7')
+ viaje1:v('Viaje de la comida (Ep. 1): boca y esófago','DhZTHrGNfU7'),
+ estomago:v('Cómo funciona tu estómago sin digerirse solo','Dha18BovKhj'),
+ aguafria:v('¿Tomar agua fría con grasa «tapa» las venas?','DhbXl22hfX0'),
+ viaje2:v('Viaje de la comida (Ep. 2): ácido en el estómago','Dhb4GAWBs-6')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -171,7 +174,7 @@ window.GXV={
  'cuerpos-cetonicos':[V.metab5,V.metab6],
  'histologia-pancreas':[V.pancreas],
  'histologia-ovario':[V.emb1],
- 'estomago-anatomia':[V.bypass],
+ 'estomago-anatomia':[V.estomago,V.viaje2,V.bypass],
  'cresta-neural':[V.emb7],
  'boca-esofago':[V.viaje1],
  'glandulas-salivales':[V.viaje1],
@@ -180,7 +183,14 @@ window.GXV={
  'intolerancia-lactosa':[V.abdomen],
  'transportadores-glucosa':[V.insgluc,V.insulina],
  'defectos-tubo-neural':[V.emb7],
- 'trisomias-no-disyuncion':[V.mitosis]
+ 'trisomias-no-disyuncion':[V.mitosis],
+ 'barrera-mucosa-gastrica':[V.estomago],
+ 'digestion-gastrica':[V.viaje2],
+ 'aterosclerosis':[V.aguafria],
+ 'lipoproteinas-colesterol':[V.aguafria],
+ 'rinones-anatomia':[V.renal],
+ 'obesidad':[V.bypass,V.metab6],
+ 'liquidos-corporales':[V.bomba]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -207,11 +217,11 @@ window.GXV_FUT=[
  ["2026-12-28T20:30","Viaje de la comida (Ep. 4): Hígado y reserva","funcion-hepatica"],
  ["2026-12-29T11:00","Cómo filtran la sangre tus riñones (nefrona)","nefrona"],
  ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?","diafragma"],
- ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro"],
- ["2026-12-30T11:00","¿Qué son los electrolitos realmente?"],
+ ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro","alcohol-sistema-nervioso"],
+ ["2026-12-30T11:00","¿Qué son los electrolitos realmente?","liquidos-corporales"],
  ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
  ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído","metabolismo-etanol"],
- ["2026-12-31T11:00","Deshidratación a nivel celular"],
+ ["2026-12-31T11:00","Deshidratación a nivel celular","trastornos-sodio"],
  ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
  ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
  ["2027-01-01T11:00","Cómo te quita el dolor un analgésico","aines"],
@@ -267,8 +277,6 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'barrera-mucosa-gastrica':'26 de diciembre',
- 'digestion-gastrica':'26 de diciembre',
  'funcion-hepatica':'28 de diciembre',
  'microbiota-intestinal':'27 de diciembre',
  'absorcion-intestinal':'27 de diciembre',
@@ -276,10 +284,12 @@ window.GXV_PROX={
  'virus-replicacion':'28 de diciembre',
  'nefrona':'29 de diciembre',
  'diafragma':'29 de diciembre',
- 'estomago-anatomia':'26 de diciembre',
  'motilidad-gastrointestinal':'27 de diciembre',
  'estructura-hongos':'28 de diciembre',
  'resistencia-antibioticos':'28 de diciembre',
- 'metabolismo-etanol':'30 de diciembre'
+ 'metabolismo-etanol':'30 de diciembre',
+ 'alcohol-sistema-nervioso':'29 de diciembre',
+ 'liquidos-corporales':'30 de diciembre',
+ 'trastornos-sodio':'31 de diciembre'
 };
 })();
