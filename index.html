@@ -355,7 +355,7 @@ header .brand,footer .brand{color:#fff}[data-view=home]:not(#inicio) h2::after{c
 .btn.alt{background:transparent;color:var(--ink);border:1px solid var(--line)}
 @media(max-width:600px){.deck{grid-template-columns:minmax(0,1fr)}.btns{flex-direction:row;flex-wrap:wrap}}
 </style>
-<script src="datos/indice.js?v=7ccb7097"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=fbd5d7b8"></script><script src="videos.js?v=09e6b4c0"></script><section data-view="tema" id="tema" class="band mat">
+<script src="datos/indice.js?v=a9c46736"></script><script src="gx.js?v=dd11e3ec"></script><script src="gx-extra.js?v=fbd5d7b8"></script><script src="videos.js?v=09e6b4c0"></script><section data-view="tema" id="tema" class="band mat">
  <div class="wrap">
   <div class="mhead" id="tema-head"></div>
   <div id="tema-body"></div>
@@ -559,7 +559,7 @@ const cargar=GX.cargar;GX.pintar(T);
 const VID=Object.assign({"potencial-de-accion": [{"t": "La bomba sodio-potasio explicada fácil", "u": "https://www.instagram.com/santiagomed__/reel/DhODOAjRUJ2/"}]},window.GXV||{});
 const IG="https://www.instagram.com/santiagomed__/";
 const vids=x=>{const v=(x.vid||[]).concat(VID[x.id]||[]).filter(v=>v&&v.u);return v.length?`<div class="vid"><b>🎬 Mira el video de este tema</b><ul>${v.map(v=>`<li><a href="${v.u}" target="_blank" rel="noopener">${v.t}</a></li>`).join("")}</ul></div>`:""};
-const photos=x=>(x.ph||[]).map(p=>{const i=x.im2[p[0]];return i?`<figure class="panel photo" style="margin:0"><img src="${i.d}" data-k="${p[0]}" alt="${esc(p[1])}" loading="lazy"><figcaption><b>${p[1]}</b>${p[2]?`<div class="tr"><b>Etiquetas de la imagen, en español:</b><ul>${p[2].split(" · ").map(s=>{const [en,es]=s.split(" = ");return es?`<li><b>${es}</b> <span>(${en})</span></li>`:`<li>${s}</li>`}).join("")}</ul></div>`:""}<span class="cred">Imagen: ${i.a}, «<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${i.f}</a>», ${i.l}, vía Wikimedia Commons. Reducida de tamaño; las etiquetas en español se muestran encima del original.</span></figcaption></figure>`:""}).join("");
+const photos=x=>(x.ph||[]).map(p=>{const i=x.im2[p[0]];return i?`<figure class="panel photo" style="margin:0"><img src="${i.d}" data-k="${p[0]}" alt="${esc(p[1])}" loading="lazy"><figcaption><b>${p[1]}</b>${p[2]?`<div class="tr"><b>Etiquetas de la imagen, en español:</b><ul>${p[2].split(" · ").map(s=>{const [en,es]=s.split(" = ");return es?`<li><b>${es}</b> <span>(${en})</span></li>`:`<li>${s}</li>`}).join("")}</ul></div>`:""}<span class="cred">Imagen: ${i.a}, «<a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(i.f.replace(/ /g,"_"))}" target="_blank" rel="noopener">${i.f}</a>», ${i.l}, vía Wikimedia Commons. Reducida de tamaño${x.es&&x.es[p[0]]?"; las etiquetas en español se muestran encima del original":""}.</span></figcaption></figure>`:""}).join("");
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
