@@ -190,7 +190,11 @@ window.GXV={
  'lipoproteinas-colesterol':[V.aguafria],
  'rinones-anatomia':[V.renal],
  'obesidad':[V.bypass,V.metab6],
- 'liquidos-corporales':[V.bomba]
+ 'liquidos-corporales':[V.bomba],
+ 'ciclo-krebs':[V.krebs,V.respCel],
+ 'fosforilacion-oxidativa':[V.fosfox,V.respCel],
+ 'integracion-metabolica':[V.metab5,V.metab8,V.metab2],
+ 'implantacion-segunda-semana':[V.emb4,V.emb5,V.emb3]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -225,15 +229,15 @@ window.GXV_FUT=[
  ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
  ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
  ["2027-01-01T11:00","Cómo te quita el dolor un analgésico","aines"],
- ["2027-01-01T16:00","¿Por qué duele la cabeza al desvelarte?"],
+ ["2027-01-01T16:00","¿Por qué duele la cabeza al desvelarte?","migrana-cefaleas"],
  ["2027-01-01T20:30","Viaje de una pastilla (Ep. 1): De la boca a la sangre","farmacocinetica"],
  ["2027-01-02T11:00","Ibuprofeno vs. Paracetamol (mecanismo)","aines"],
  ["2027-01-02T16:00","¿Por qué da 'calambre cerebral' con lo frío?"],
- ["2027-01-02T20:30","Viaje de una pastilla (Ep. 2): Cómo halla el dolor"],
+ ["2027-01-02T20:30","Viaje de una pastilla (Ep. 2): Cómo halla el dolor","dolor-nocicepcion"],
  ["2027-01-03T11:00","Qué es la inflamación (y cuándo es buena)","inflamacion-aguda"],
  ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?"],
  ["2027-01-03T20:30","Viaje de una pastilla (Ep. 3): Paso por el hígado"],
- ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)"],
+ ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)","contraccion-muscular"],
  ["2027-01-04T16:00","¿Sudar más significa quemar más grasa?"],
  ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
  ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?"],
@@ -278,18 +282,18 @@ window.GXV_FUT=[
 ];
 window.GXV_PROX={
  'funcion-hepatica':'28 de diciembre',
- 'microbiota-intestinal':'27 de diciembre',
- 'absorcion-intestinal':'27 de diciembre',
  'estructura-bacteriana':'28 de diciembre',
  'virus-replicacion':'28 de diciembre',
  'nefrona':'29 de diciembre',
  'diafragma':'29 de diciembre',
- 'motilidad-gastrointestinal':'27 de diciembre',
  'estructura-hongos':'28 de diciembre',
  'resistencia-antibioticos':'28 de diciembre',
  'metabolismo-etanol':'30 de diciembre',
  'alcohol-sistema-nervioso':'29 de diciembre',
  'liquidos-corporales':'30 de diciembre',
- 'trastornos-sodio':'31 de diciembre'
+ 'trastornos-sodio':'31 de diciembre',
+ 'aines':'1 de enero',
+ 'migrana-cefaleas':'1 de enero',
+ 'farmacocinetica':'1 de enero'
 };
 })();
