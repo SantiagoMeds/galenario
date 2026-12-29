@@ -87,7 +87,13 @@ const V={
  viaje1:v('Viaje de la comida (Ep. 1): boca y esófago','DhZTHrGNfU7'),
  estomago:v('Cómo funciona tu estómago sin digerirse solo','Dha18BovKhj'),
  aguafria:v('¿Tomar agua fría con grasa «tapa» las venas?','DhbXl22hfX0'),
- viaje2:v('Viaje de la comida (Ep. 2): ácido en el estómago','Dhb4GAWBs-6')
+ viaje2:v('Viaje de la comida (Ep. 2): ácido en el estómago','Dhb4GAWBs-6'),
+ microbiota:v('La microbiota intestinal explicada fácil','Dhdc-wQBJgn'),
+ ruge:v('¿Por qué te ruge la panza cuando tienes hambre?','DheCa9SNzjF'),
+ viaje3:v('Viaje de la comida (Ep. 3): intestino y absorción','DhecsWWPMy2'),
+ bacvirhon:v('Bacteria, virus y hongo: en qué se diferencian','DhgEyaEhTmd'),
+ antibgripa:v('¿Por qué los antibióticos no curan la gripa?','DhgoI3JMfYP'),
+ viaje4:v('Viaje de la comida (Ep. 4): hígado y reserva','DhhAjnBBBLq')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -96,7 +102,7 @@ window.GXV={
  'pancreas-endocrino':[V.insgluc,V.insulina,V.pancreas,V.metab5],
  'antidiabeticos':[V.insulina],
  'diabetes-mellitus':[V.metab8,V.insulina,V.bypass],
- 'funcion-hepatica':[V.higado,V.metab5,V.metab7,V.metab6],
+ 'funcion-hepatica':[V.viaje4,V.higado,V.metab5,V.metab7,V.metab6],
  'homeostasis':[V.metab2],
  'bomba-sodio-potasio':[V.bomba,V.bomba0],
  'potencial-de-accion':[V.potencial,V.bomba,V.impulsos],
@@ -104,7 +110,7 @@ window.GXV={
  'replicacion-adn':[V.replic],
  'transcripcion':[V.transc],
  'traduccion':[V.trad],
- 'virus-replicacion':[V.virusGen],
+ 'virus-replicacion':[V.virusGen,V.bacvirhon],
  'ciclo-celular-mitosis':[V.mitosis],
  'musculos-cara':[V.caraMus,V.parpado],
  'hormonas-tiroideas':[V.tiroides],
@@ -116,7 +122,7 @@ window.GXV={
  'linfocitos-t':[V.defensas3,V.inmune],
  'hemostasia':[V.coagulacion],
  'sueno-vigilia':[V.puerco,V.pavo],
- 'hormonas-digestivas':[V.puerco],
+ 'hormonas-digestivas':[V.puerco,V.viaje3],
  'triptofano-serotonina':[V.pavo,V.puerco],
  'vitaminas-liposolubles':[V.coagulacion],
  'gluconeogenesis':[V.metab5],
@@ -150,7 +156,7 @@ window.GXV={
  'gastrulacion':[V.emb6],
  'circulacion-fetal':[V.corazonEmb],
  'desarrollo-digestivo':[V.emb10],
- 'metabolismo-glucogeno':[V.metab5,V.insulina,V.insgluc],
+ 'metabolismo-glucogeno':[V.metab5,V.insulina,V.insgluc,V.viaje4],
  'beta-oxidacion':[V.metab6],
  'vitaminas-hidrosolubles':[V.vitB],
  'histologia-respiratoria':[V.defensas1],
@@ -194,7 +200,19 @@ window.GXV={
  'ciclo-krebs':[V.krebs,V.respCel],
  'fosforilacion-oxidativa':[V.fosfox,V.respCel],
  'integracion-metabolica':[V.metab5,V.metab8,V.metab2],
- 'implantacion-segunda-semana':[V.emb4,V.emb5,V.emb3]
+ 'implantacion-segunda-semana':[V.emb4,V.emb5,V.emb3],
+ 'microbiota-intestinal':[V.microbiota],
+ 'motilidad-gastrointestinal':[V.ruge],
+ 'absorcion-intestinal':[V.viaje3],
+ 'intestinos-anatomia':[V.viaje3],
+ 'estructura-bacteriana':[V.bacvirhon],
+ 'estructura-hongos':[V.bacvirhon],
+ 'resistencia-antibioticos':[V.antibgripa],
+ 'influenza':[V.antibgripa],
+ 'reabsorcion-tubular':[V.renal],
+ 'eicosanoides-prostaglandinas':[V.paracetamol],
+ 'histologia-nervio-periferico':[V.impulsos],
+ 'hepatopatia-alcoholica':[V.cirrosis]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -225,7 +243,7 @@ window.GXV_FUT=[
  ["2026-12-30T11:00","¿Qué son los electrolitos realmente?","liquidos-corporales"],
  ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
  ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído","metabolismo-etanol"],
- ["2026-12-31T11:00","Deshidratación a nivel celular","trastornos-sodio"],
+ ["2026-12-31T11:00","Deshidratación a nivel celular","deshidratacion"],
  ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
  ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
  ["2027-01-01T11:00","Cómo te quita el dolor un analgésico","aines"],
@@ -235,8 +253,8 @@ window.GXV_FUT=[
  ["2027-01-02T16:00","¿Por qué da 'calambre cerebral' con lo frío?"],
  ["2027-01-02T20:30","Viaje de una pastilla (Ep. 2): Cómo halla el dolor","dolor-nocicepcion"],
  ["2027-01-03T11:00","Qué es la inflamación (y cuándo es buena)","inflamacion-aguda"],
- ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?"],
- ["2027-01-03T20:30","Viaje de una pastilla (Ep. 3): Paso por el hígado"],
+ ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?","nervios-miembro-superior"],
+ ["2027-01-03T20:30","Viaje de una pastilla (Ep. 3): Paso por el hígado","biotransformacion-farmacos"],
  ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)","contraccion-muscular"],
  ["2027-01-04T16:00","¿Sudar más significa quemar más grasa?"],
  ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
@@ -281,18 +299,18 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'funcion-hepatica':'28 de diciembre',
- 'estructura-bacteriana':'28 de diciembre',
- 'virus-replicacion':'28 de diciembre',
  'nefrona':'29 de diciembre',
+ 'reabsorcion-tubular':'29 de diciembre',
  'diafragma':'29 de diciembre',
- 'estructura-hongos':'28 de diciembre',
- 'resistencia-antibioticos':'28 de diciembre',
- 'metabolismo-etanol':'30 de diciembre',
+ 'control-respiracion':'29 de diciembre',
  'alcohol-sistema-nervioso':'29 de diciembre',
  'liquidos-corporales':'30 de diciembre',
+ 'metabolismo-etanol':'30 de diciembre',
+ 'hepatopatia-alcoholica':'30 de diciembre',
  'trastornos-sodio':'31 de diciembre',
+ 'deshidratacion':'31 de diciembre',
  'aines':'1 de enero',
+ 'eicosanoides-prostaglandinas':'1 de enero',
  'migrana-cefaleas':'1 de enero',
  'farmacocinetica':'1 de enero'
 };

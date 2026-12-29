@@ -40,5 +40,11 @@
   "id": "antiplaquetarios",
   "d": "El ácido acetilsalicílico apaga una enzima de tus plaquetas por el resto de su vida, unos 7 a 10 días. ¿Por qué no se recuperan? No tienen núcleo y no pueden fabricar una nueva.",
   "k": "goodman"
+ },
+ {
+  "f": "2026-12-29",
+  "id": "gota",
+  "d": "La mayoría de los mamíferos tiene una enzima, la uricasa, que deshace el ácido úrico. Los humanos la perdimos hace millones de años: en parte por eso podemos tener gota.",
+  "k": "harrison"
  }
 ]
