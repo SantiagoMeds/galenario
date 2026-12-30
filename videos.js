@@ -93,7 +93,10 @@ const V={
  viaje3:v('Viaje de la comida (Ep. 3): intestino y absorción','DhecsWWPMy2'),
  bacvirhon:v('Bacteria, virus y hongo: en qué se diferencian','DhgEyaEhTmd'),
  antibgripa:v('¿Por qué los antibióticos no curan la gripa?','DhgoI3JMfYP'),
- viaje4:v('Viaje de la comida (Ep. 4): hígado y reserva','DhhAjnBBBLq')
+ viaje4:v('Viaje de la comida (Ep. 4): hígado y reserva','DhhAjnBBBLq'),
+ nefronaR:v('Cómo filtran la sangre tus riñones: la nefrona','DhiqrUyBKcs'),
+ hipo:v('¿Por qué te da hipo?','DhjK7_zAGeS'),
+ alcohol1:v('Alcohol en tu cuerpo (Ep. 1): efecto en el cerebro','Dhjm1-lvoJj')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -136,8 +139,8 @@ window.GXV={
  'huesos-mano':[V.mano,V.dedos],
  'anestesicos-generales':[V.anestesia],
  'cirrosis':[V.cirrosis],
- 'filtracion-glomerular':[V.renal],
- 'nefrona':[V.renal],
+ 'filtracion-glomerular':[V.nefronaR,V.renal],
+ 'nefrona':[V.nefronaR,V.renal],
  'vih':[V.vih],
  'farmacocinetica':[V.vias],
  'farmacos-autonomicos':[V.adrenalina],
@@ -209,10 +212,21 @@ window.GXV={
  'estructura-hongos':[V.bacvirhon],
  'resistencia-antibioticos':[V.antibgripa],
  'influenza':[V.antibgripa],
- 'reabsorcion-tubular':[V.renal],
+ 'reabsorcion-tubular':[V.nefronaR,V.renal],
  'eicosanoides-prostaglandinas':[V.paracetamol],
  'histologia-nervio-periferico':[V.impulsos],
- 'hepatopatia-alcoholica':[V.cirrosis]
+ 'hepatopatia-alcoholica':[V.cirrosis],
+ 'diafragma':[V.hipo],
+ 'control-respiracion':[V.hipo],
+ 'alcohol-sistema-nervioso':[V.alcohol1],
+ 'tiroides-paratiroides-anatomia':[V.tiroides],
+ 'farmacos-tiroideos':[V.tiroides],
+ 'mutaciones-reparacion-adn':[V.genes],
+ 'enfermedad-hemolitica-rh':[V.sangre],
+ 'vias-administracion-farmacos':[V.vias],
+ 'tejido-adiposo':[V.metab6],
+ 'histologia-suprarrenal':[V.adrenalina],
+ 'histologia-musculo-cardiaco':[V.corazon]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -258,7 +272,7 @@ window.GXV_FUT=[
  ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)","contraccion-muscular"],
  ["2027-01-04T16:00","¿Sudar más significa quemar más grasa?"],
  ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
- ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?"],
+ ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?","lactato-ciclo-cori"],
  ["2027-01-05T16:00","¿Por qué te dan calambres en la pierna?"],
  ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul","sueno-vigilia"],
  ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar"],
@@ -279,9 +293,9 @@ window.GXV_FUT=[
  ["2027-01-11T11:00","Colesterol bueno (HDL) vs. malo (LDL)","lipoproteinas-colesterol"],
  ["2027-01-11T16:00","¿Por qué te sangra la nariz y qué NO hacer?"],
  ["2027-01-11T20:30","El corazón por dentro (Ep. 3): Circulación doble"],
- ["2027-01-12T11:00","Qué es el sistema linfático","organos-linfoides"],
+ ["2027-01-12T11:00","Qué es el sistema linfático","sistema-linfatico-anatomia"],
  ["2027-01-12T16:00","¿Por qué se inflaman los ganglios del cuello?"],
- ["2027-01-12T20:30","El corazón por dentro (Ep. 4): Presión arterial"],
+ ["2027-01-12T20:30","El corazón por dentro (Ep. 4): Presión arterial","regulacion-presion-arterial"],
  ["2027-01-13T11:00","Qué es la anemia (más allá del hierro)","anemias"],
  ["2027-01-13T16:00","¿Por qué tienes siempre manos y pies fríos?"],
  ["2027-01-13T20:30","El corazón por dentro (Ep. 5): Qué pasa en un infarto","infarto-miocardio"],
@@ -299,11 +313,6 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'nefrona':'29 de diciembre',
- 'reabsorcion-tubular':'29 de diciembre',
- 'diafragma':'29 de diciembre',
- 'control-respiracion':'29 de diciembre',
- 'alcohol-sistema-nervioso':'29 de diciembre',
  'liquidos-corporales':'30 de diciembre',
  'metabolismo-etanol':'30 de diciembre',
  'hepatopatia-alcoholica':'30 de diciembre',
@@ -312,6 +321,8 @@ window.GXV_PROX={
  'aines':'1 de enero',
  'eicosanoides-prostaglandinas':'1 de enero',
  'migrana-cefaleas':'1 de enero',
- 'farmacocinetica':'1 de enero'
+ 'farmacocinetica':'1 de enero',
+ 'paracetamol':'2 de enero',
+ 'dolor-nocicepcion':'2 de enero'
 };
 })();
