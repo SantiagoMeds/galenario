@@ -52,5 +52,11 @@
   "id": "tejido-adiposo",
   "d": "No toda tu grasa guarda energía: la grasa parda la quema para producir calor. Los recién nacidos tienen bastante, porque casi no pueden tiritar.",
   "k": "ross"
+ },
+ {
+  "f": "2026-12-31",
+  "id": "hipertrofia-muscular",
+  "d": "Cuando un músculo crece con el ejercicio, casi no aparecen fibras nuevas: se engrosan las que ya tienes. Y al inicio la fuerza sube antes que el tamaño, porque tus nervios aprenden a usarlas mejor.",
+  "k": "guyton"
  }
 ]

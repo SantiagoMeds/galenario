@@ -96,7 +96,10 @@ const V={
  viaje4:v('Viaje de la comida (Ep. 4): hígado y reserva','DhhAjnBBBLq'),
  nefronaR:v('Cómo filtran la sangre tus riñones: la nefrona','DhiqrUyBKcs'),
  hipo:v('¿Por qué te da hipo?','DhjK7_zAGeS'),
- alcohol1:v('Alcohol en tu cuerpo (Ep. 1): efecto en el cerebro','Dhjm1-lvoJj')
+ alcohol1:v('Alcohol en tu cuerpo (Ep. 1): efecto en el cerebro','Dhjm1-lvoJj'),
+ electrolitos:v('¿Qué son los electrolitos realmente?','DhlIjKth3Zh'),
+ mezclar:v('¿Mezclar bebidas emborracha más rápido?','DhlxieEvx2Z'),
+ alcohol2:v('Alcohol en tu cuerpo (Ep. 2): hígado y acetaldehído','DhmTjQ5M8T-')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -199,7 +202,7 @@ window.GXV={
  'lipoproteinas-colesterol':[V.aguafria],
  'rinones-anatomia':[V.renal],
  'obesidad':[V.bypass,V.metab6],
- 'liquidos-corporales':[V.bomba],
+ 'liquidos-corporales':[V.electrolitos,V.bomba],
  'ciclo-krebs':[V.krebs,V.respCel],
  'fosforilacion-oxidativa':[V.fosfox,V.respCel],
  'integracion-metabolica':[V.metab5,V.metab8,V.metab2],
@@ -215,10 +218,10 @@ window.GXV={
  'reabsorcion-tubular':[V.nefronaR,V.renal],
  'eicosanoides-prostaglandinas':[V.paracetamol],
  'histologia-nervio-periferico':[V.impulsos],
- 'hepatopatia-alcoholica':[V.cirrosis],
+ 'hepatopatia-alcoholica':[V.alcohol2,V.cirrosis],
  'diafragma':[V.hipo],
  'control-respiracion':[V.hipo],
- 'alcohol-sistema-nervioso':[V.alcohol1],
+ 'alcohol-sistema-nervioso':[V.alcohol1,V.mezclar],
  'tiroides-paratiroides-anatomia':[V.tiroides],
  'farmacos-tiroideos':[V.tiroides],
  'mutaciones-reparacion-adn':[V.genes],
@@ -226,7 +229,16 @@ window.GXV={
  'vias-administracion-farmacos':[V.vias],
  'tejido-adiposo':[V.metab6],
  'histologia-suprarrenal':[V.adrenalina],
- 'histologia-musculo-cardiaco':[V.corazon]
+ 'histologia-musculo-cardiaco':[V.corazon],
+ 'metabolismo-etanol':[V.alcohol2],
+ 'trastornos-sodio':[V.electrolitos],
+ 'trastornos-potasio':[V.electrolitos],
+ 'resaca-alcohol':[V.mezclar],
+ 'gasto-cardiaco':[V.corazon],
+ 'sintesis-acidos-grasos':[V.metab6],
+ 'reflujo-gastroesofagico':[V.viaje1,V.viaje2],
+ 'carbohidratos-estructura':[V.metab2],
+ 'desarrollo-higado-pancreas':[V.emb10]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -255,10 +267,10 @@ window.GXV_FUT=[
  ["2026-12-29T16:00","¿Por qué te da hipo y cómo se quita?","diafragma"],
  ["2026-12-29T20:30","Alcohol en tu cuerpo (Ep. 1): Efecto en el cerebro","alcohol-sistema-nervioso"],
  ["2026-12-30T11:00","¿Qué son los electrolitos realmente?","liquidos-corporales"],
- ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?"],
+ ["2026-12-30T16:00","¿Mezclar bebidas emborracha más rápido?","resaca-alcohol"],
  ["2026-12-30T20:30","Alcohol en tu cuerpo (Ep. 2): Hígado y acetaldehído","metabolismo-etanol"],
  ["2026-12-31T11:00","Deshidratación a nivel celular","deshidratacion"],
- ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?"],
+ ["2026-12-31T16:00","¿Por qué te da cruda (y qué sí sirve)?","resaca-alcohol"],
  ["2026-12-31T20:30","Alcohol en tu cuerpo (Ep. 3): Recuperación real"],
  ["2027-01-01T11:00","Cómo te quita el dolor un analgésico","aines"],
  ["2027-01-01T16:00","¿Por qué duele la cabeza al desvelarte?","migrana-cefaleas"],
@@ -267,19 +279,19 @@ window.GXV_FUT=[
  ["2027-01-02T16:00","¿Por qué da 'calambre cerebral' con lo frío?"],
  ["2027-01-02T20:30","Viaje de una pastilla (Ep. 2): Cómo halla el dolor","dolor-nocicepcion"],
  ["2027-01-03T11:00","Qué es la inflamación (y cuándo es buena)","inflamacion-aguda"],
- ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?","nervios-miembro-superior"],
+ ["2027-01-03T16:00","¿Por qué se te duerme la pierna o el brazo?","neuropatia-compresion"],
  ["2027-01-03T20:30","Viaje de una pastilla (Ep. 3): Paso por el hígado","biotransformacion-farmacos"],
- ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)","contraccion-muscular"],
+ ["2027-01-04T11:00","Cómo crece un músculo realmente (hipertrofia)","hipertrofia-muscular"],
  ["2027-01-04T16:00","¿Sudar más significa quemar más grasa?"],
- ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal"],
+ ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal","excrecion-renal-farmacos"],
  ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?","lactato-ciclo-cori"],
  ["2027-01-05T16:00","¿Por qué te dan calambres en la pierna?"],
  ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul","sueno-vigilia"],
- ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar"],
+ ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar","carbohidratos-estructura"],
  ["2027-01-06T16:00","¿El azúcar vuelve hiperactivos a los niños?"],
  ["2027-01-06T20:30","Mientras duermes (Ep. 2): Sueño REM vs. profundo","sueno-vigilia"],
- ["2027-01-07T11:00","Cómo funciona la cafeína (adenosina)"],
- ["2027-01-07T16:00","¿Por qué el café a veces te da más sueño?"],
+ ["2027-01-07T11:00","Cómo funciona la cafeína (adenosina)","cafeina-metilxantinas"],
+ ["2027-01-07T16:00","¿Por qué el café a veces te da más sueño?","cafeina-metilxantinas"],
  ["2027-01-07T20:30","Mientras duermes (Ep. 3): Limpieza cerebral nocturna"],
  ["2027-01-08T11:00","Síntesis de proteínas: del ADN a la proteína","traduccion"],
  ["2027-01-08T16:00","¿Por qué bostezamos (y se contagia)?"],
@@ -305,7 +317,7 @@ window.GXV_FUT=[
  ["2027-01-15T11:00","Qué es la serotonina (y por qué está en el intestino)"],
  ["2027-01-15T16:00","¿Por qué sientes 'mariposas' en el estómago?"],
  ["2027-01-15T20:30","Tu cerebro (Ep. 2): Dopamina y motivación"],
- ["2027-01-16T11:00","Eje hipotálamo-hipófisis (estrés y cortisol)"],
+ ["2027-01-16T11:00","Eje hipotálamo-hipófisis (estrés y cortisol)","eje-hipotalamo-hipofisis"],
  ["2027-01-16T16:00","¿El estrés de verdad te saca canas?"],
  ["2027-01-16T20:30","Tu cerebro (Ep. 3): Adrenalina vs. cortisol"],
  ["2027-01-17T11:00","Tipos de sangre (ABO y Rh) explicados a fondo","grupos-sanguineos"],
@@ -313,16 +325,18 @@ window.GXV_FUT=[
  ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
 ];
 window.GXV_PROX={
- 'liquidos-corporales':'30 de diciembre',
- 'metabolismo-etanol':'30 de diciembre',
- 'hepatopatia-alcoholica':'30 de diciembre',
  'trastornos-sodio':'31 de diciembre',
  'deshidratacion':'31 de diciembre',
+ 'resaca-alcohol':'31 de diciembre',
  'aines':'1 de enero',
  'eicosanoides-prostaglandinas':'1 de enero',
  'migrana-cefaleas':'1 de enero',
  'farmacocinetica':'1 de enero',
  'paracetamol':'2 de enero',
- 'dolor-nocicepcion':'2 de enero'
+ 'dolor-nocicepcion':'2 de enero',
+ 'inflamacion-aguda':'3 de enero',
+ 'neuropatia-compresion':'3 de enero',
+ 'nervios-miembro-inferior':'3 de enero',
+ 'biotransformacion-farmacos':'3 de enero'
 };
 })();
