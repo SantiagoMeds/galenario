@@ -99,7 +99,10 @@ const V={
  alcohol1:v('Alcohol en tu cuerpo (Ep. 1): efecto en el cerebro','Dhjm1-lvoJj'),
  electrolitos:v('¿Qué son los electrolitos realmente?','DhlIjKth3Zh'),
  mezclar:v('¿Mezclar bebidas emborracha más rápido?','DhlxieEvx2Z'),
- alcohol2:v('Alcohol en tu cuerpo (Ep. 2): hígado y acetaldehído','DhmTjQ5M8T-')
+ alcohol2:v('Alcohol en tu cuerpo (Ep. 2): hígado y acetaldehído','DhmTjQ5M8T-'),
+ deshid:v('Deshidratación a nivel celular','Dhn2khWPNQ1'),
+ cruda:v('¿Por qué te da cruda?','DhohOWuvlNq'),
+ alcohol3:v('Alcohol en tu cuerpo (Ep. 3): recuperación real','DhozLHlBGA4')
 };
 window.GXV={
  'respiracion-celular':[V.krebs,V.respCel,V.fosfox],
@@ -218,7 +221,7 @@ window.GXV={
  'reabsorcion-tubular':[V.nefronaR,V.renal],
  'eicosanoides-prostaglandinas':[V.paracetamol],
  'histologia-nervio-periferico':[V.impulsos],
- 'hepatopatia-alcoholica':[V.alcohol2,V.cirrosis],
+ 'hepatopatia-alcoholica':[V.alcohol2,V.alcohol3,V.cirrosis],
  'diafragma':[V.hipo],
  'control-respiracion':[V.hipo],
  'alcohol-sistema-nervioso':[V.alcohol1,V.mezclar],
@@ -231,14 +234,24 @@ window.GXV={
  'histologia-suprarrenal':[V.adrenalina],
  'histologia-musculo-cardiaco':[V.corazon],
  'metabolismo-etanol':[V.alcohol2],
- 'trastornos-sodio':[V.electrolitos],
+ 'trastornos-sodio':[V.electrolitos,V.deshid],
  'trastornos-potasio':[V.electrolitos],
- 'resaca-alcohol':[V.mezclar],
+ 'resaca-alcohol':[V.cruda,V.mezclar],
  'gasto-cardiaco':[V.corazon],
  'sintesis-acidos-grasos':[V.metab6],
  'reflujo-gastroesofagico':[V.viaje1,V.viaje2],
  'carbohidratos-estructura':[V.metab2],
- 'desarrollo-higado-pancreas':[V.emb10]
+ 'desarrollo-higado-pancreas':[V.emb10],
+ 'deshidratacion':[V.deshid],
+ 'vasopresina-sed':[V.deshid],
+ 'abstinencia-alcoholica':[V.alcohol3],
+ 'higado-graso':[V.alcohol3,V.bypass],
+ 'segmentacion-blastocisto':[V.emb2,V.emb3],
+ 'senalizacion-celular':[V.adrenalina],
+ 'adrenalina-simpaticomimeticos':[V.adrenalina],
+ 'regulacion-expresion-genica':[V.genes],
+ 'osificacion':[V.hueso],
+ 'plaquetas-megacariocitos':[V.coagulacion]
 };
 /* Destacados: los educativos con más likes. */
 window.GXV_IG=[V.krebs,V.vitB,V.venas,V.insulina,V.corazonEmb,V.metab8,V.glucolisis,V.pancreas,V.bomba];
@@ -286,7 +299,7 @@ window.GXV_FUT=[
  ["2027-01-04T20:30","Viaje de una pastilla (Ep. 4): Eliminación renal","excrecion-renal-farmacos"],
  ["2027-01-05T11:00","Ácido láctico: ¿sí causa el dolor muscular?","lactato-ciclo-cori"],
  ["2027-01-05T16:00","¿Por qué te dan calambres en la pierna?"],
- ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul","sueno-vigilia"],
+ ["2027-01-05T20:30","Mientras duermes (Ep. 1): Melatonina y luz azul","ritmo-circadiano-melatonina"],
  ["2027-01-06T11:00","Qué es la glucosa y los picos de azúcar","carbohidratos-estructura"],
  ["2027-01-06T16:00","¿El azúcar vuelve hiperactivos a los niños?"],
  ["2027-01-06T20:30","Mientras duermes (Ep. 2): Sueño REM vs. profundo","sueno-vigilia"],
@@ -303,7 +316,7 @@ window.GXV_FUT=[
  ["2027-01-10T16:00","¿Por qué te zumban los oídos de repente?"],
  ["2027-01-10T20:30","El corazón por dentro (Ep. 2): Marcapasos natural","conduccion-ecg"],
  ["2027-01-11T11:00","Colesterol bueno (HDL) vs. malo (LDL)","lipoproteinas-colesterol"],
- ["2027-01-11T16:00","¿Por qué te sangra la nariz y qué NO hacer?"],
+ ["2027-01-11T16:00","¿Por qué te sangra la nariz y qué NO hacer?","cavidad-nasal-senos"],
  ["2027-01-11T20:30","El corazón por dentro (Ep. 3): Circulación doble"],
  ["2027-01-12T11:00","Qué es el sistema linfático","sistema-linfatico-anatomia"],
  ["2027-01-12T16:00","¿Por qué se inflaman los ganglios del cuello?"],
@@ -322,12 +335,9 @@ window.GXV_FUT=[
  ["2027-01-16T20:30","Tu cerebro (Ep. 3): Adrenalina vs. cortisol"],
  ["2027-01-17T11:00","Tipos de sangre (ABO y Rh) explicados a fondo","grupos-sanguineos"],
  ["2027-01-17T16:00","¿Por qué los mosquitos te pican más a ti?"],
- ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos"]
+ ["2027-01-17T20:30","Tu cerebro (Ep. 4): Cómo se guardan los recuerdos","memoria-aprendizaje"]
 ];
 window.GXV_PROX={
- 'trastornos-sodio':'31 de diciembre',
- 'deshidratacion':'31 de diciembre',
- 'resaca-alcohol':'31 de diciembre',
  'aines':'1 de enero',
  'eicosanoides-prostaglandinas':'1 de enero',
  'migrana-cefaleas':'1 de enero',
@@ -337,6 +347,8 @@ window.GXV_PROX={
  'inflamacion-aguda':'3 de enero',
  'neuropatia-compresion':'3 de enero',
  'nervios-miembro-inferior':'3 de enero',
- 'biotransformacion-farmacos':'3 de enero'
+ 'biotransformacion-farmacos':'3 de enero',
+ 'hipertrofia-muscular':'4 de enero',
+ 'excrecion-renal-farmacos':'4 de enero'
 };
 })();
