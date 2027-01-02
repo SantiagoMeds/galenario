@@ -32,3 +32,5 @@ temas12-a.js
 temas12-b.js
 temas13-a.js
 temas13-b.js
+temas14-a.js
+temas14-b.js

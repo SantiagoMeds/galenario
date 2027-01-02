@@ -64,5 +64,11 @@
   "id": "desarrollo-dientes",
   "d": "Tus dientes de leche empezaron a formarse hacia la sexta semana del embarazo, mucho antes de nacer. Y tu esmalte no se regenera: las células que lo fabrican desaparecen cuando el diente sale.",
   "k": "langman"
+ },
+ {
+  "f": "2027-01-02",
+  "id": "nervio-trigemino",
+  "d": "Cuando un helado te da «calambre cerebral», lo que se enfría es tu paladar, no tu cerebro. El nervio trigémino lleva la señal y tú la sientes en la frente: los médicos lo llaman dolor referido.",
+  "k": "harrison"
  }
 ]
